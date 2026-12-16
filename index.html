@@ -716,41 +716,8 @@ color:#fff;
 @media(max-width:480px){
   .car-slide{flex:0 0 calc(80% - 6px)}
 }
-
-/* ═══ NOVO LAYOUT INICIAL ═══ */
-.hero2{max-width:1280px;margin:0 auto;padding:48px 24px 24px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
-.hero2 .hero-txt{text-align:left}
-.hero2 h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;color:var(--pk5);line-height:1.1;margin-bottom:16px}
-.hero2 h1 em{font-style:italic;color:var(--pk4)}
-.hero2 p{color:var(--muted);max-width:480px;margin:0 0 26px;font-size:1rem;line-height:1.7}
-.hero2 p strong{color:var(--pk5)}
-.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
-.hero-btn2{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--pk5);border:2px solid var(--pk3);font-weight:800;font-size:.95rem;padding:12px 26px;border-radius:99px;text-decoration:none;transition:all .2s}
-.hero-btn2:hover{background:var(--pk5);color:#fff;border-color:var(--pk5)}
-.hero-tag{margin-bottom:18px}
-.collage{position:relative;aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
-.collage img{position:absolute;object-fit:cover;border-radius:22px;border:5px solid #fff;box-shadow:0 14px 36px rgba(212,58,119,.22);transition:transform .3s}
-.collage img:hover{transform:scale(1.04) rotate(0deg);z-index:5}
-.collage .c1{width:62%;height:62%;top:0;left:0;transform:rotate(-4deg)}
-.collage .c2{width:52%;height:52%;top:8%;right:0;transform:rotate(5deg)}
-.collage .c3{width:56%;height:56%;bottom:0;left:22%;transform:rotate(-2deg);z-index:3}
-.cats{max-width:1280px;margin:0 auto;padding:36px 24px 8px}
-.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.cat-tile{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;box-shadow:0 4px 18px rgba(212,58,119,.12);transition:transform .25s,box-shadow .25s}
-.cat-tile:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(212,58,119,.22)}
-.cat-tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.cat-tile:hover img{transform:scale(1.07)}
-.cat-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(168,36,90,.78) 100%)}
-.cat-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px;color:#fff}
-.cat-cap b{display:block;font-size:1.1rem;font-weight:900}
-.cat-cap span{font-size:.76rem;font-weight:700;opacity:.9}
-.gal{max-width:1280px;margin:0 auto;padding:8px 24px 56px}
-.gal-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.gal-row a{display:block;border-radius:16px;overflow:hidden;aspect-ratio:1/1;border:1.5px solid var(--border)}
-.gal-row img{height:100%;object-fit:cover;transition:transform .4s}
-.gal-row a:hover img{transform:scale(1.08)}
-@media(max-width:900px){.hero2{grid-template-columns:1fr;text-align:center}.hero2 .hero-txt{text-align:center}.hero2 p{margin:0 auto 24px}.hero-btns{justify-content:center}.cat-grid{grid-template-columns:repeat(2,1fr)}.gal-row{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:480px){.gal-row{grid-template-columns:repeat(2,1fr)}}
+.cesta-card{text-decoration:none;color:inherit;cursor:pointer}
+.cesta-card .card-img-wrap img{object-position:center}
 </style>
 </head>
 <body>
@@ -768,7 +735,6 @@ color:#fff;
       <a href="#carousel" class="active">Destaque</a>
       <a href="#produtos">Produtos</a>
       <a href="#cestas">Cestas</a>
-      <a href="acessorios.html">Acessórios</a>
       <a href="https://wa.me/558496801092" target="_blank">Contato</a>
     </nav>
 
@@ -791,39 +757,20 @@ color:#fff;
   <a href="#carousel" onclick="closeMenu()">✨ Destaques</a>
   <a href="#produtos" onclick="closeMenu()">🛍️ Produtos</a>
   <a href="#cestas"  onclick="closeMenu()">🎁 Cestas</a>
-  <a href="acessorios.html">💍 Acessórios</a>
   <div class="nav-mobile-divider"></div>
   <a href="https://wa.me/558496801092" target="_blank" onclick="closeMenu()">💬 Falar no WhatsApp</a>
 </nav>
 
 <!-- HERO -->
-<section class="hero2">
-  <div class="hero-txt">
-    <div class="hero-tag">Cosméticos acessíveis · Santo Antônio, RN</div>
-    <h1>Beleza que <em>encanta</em><br>e o bolso agradece 💕</h1>
-    <p>Maquiagem, cestas presenteáveis e acessórios a partir de <strong>R$6,99</strong>. Escolha pelo site e finalize tudo pelo WhatsApp!</p>
-    <div class="hero-btns">
-      <a href="#produtos" class="hero-cta">Ver produtos</a>
-      <a href="#cestas" class="hero-btn2">🎁 Ver cestas</a>
-    </div>
-  </div>
-  <div class="collage">
-    <img class="c1" src="imagens/cesta-make.jpg" alt="Cesta de Make" loading="eager">
-    <img class="c2" src="imagens/sacola-make.jpg" alt="Sacola de Make" loading="eager">
-    <img class="c3" src="imagens/cesta-cosmeticos.jpg" alt="Cesta de Cosméticos" loading="eager">
-  </div>
-</section>
-
-<!-- CATEGORIAS -->
-<section class="cats">
-  <div class="sec-header"><h2 class="sec-title">💗 Escolha seu estilo</h2><span class="sec-sub">Toque para ver</span></div>
-  <div class="cat-grid">
-    <a class="cat-tile" href="#produtos"><img src="imagens/sacola-make.jpg" alt="Maquiagem" loading="lazy"><div class="cat-cap"><b>Maquiagem</b><span>Tudo a partir de R$6,99</span></div></a>
-    <a class="cat-tile" href="#cestas"><img src="imagens/cesta-make.jpg" alt="Cestas" loading="lazy"><div class="cat-cap"><b>Cestas presenteáveis</b><span>Montadas com carinho</span></div></a>
-    <a class="cat-tile" href="#cestas"><img src="imagens/cesta-cosmeticos.jpg" alt="Cosméticos e perfumaria" loading="lazy"><div class="cat-cap"><b>Perfumaria</b><span>Kits para presentear</span></div></a>
-    <a class="cat-tile" href="acessorios.html"><img src="imagens/cesta-make-perfumaria.jpg" alt="Acessórios" loading="lazy"><div class="cat-cap"><b>Acessórios</b><span>Ver opções no WhatsApp</span></div></a>
-  </div>
-</section>
+<div class="hero">
+  <div class="hero-tag">Cosméticos acessíveis · Santo Antônio, RN</div>
+  <h1>Beleza que <em>encanta</em><br>e o bolso agradece 💕</h1>
+  <p>Produtos apaixonantes e de alta qualidade a partir de <strong>R$6,99</strong>. Venha conferir nosso feed!</p>
+  <a href="#produtos" class="hero-cta">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    Ver todos os produtos
+  </a>
+</div>
 
 <!-- ════ CAROUSEL ════ -->
 <div class="carousel-section" id="carousel">
@@ -960,57 +907,54 @@ color:#fff;
     <h2 class="sec-title">🎁 Cestas Presenteáveis</h2>
     <span class="sec-sub">Consulte via WhatsApp</span>
   </div>
-  <div class="basket-grid">
-    <div class="basket-card">
-  <img src="imagens/cesta-make.jpg" alt="Cesta de Make" loading="lazy">
-  <div class="basket-label">Cesta de Make</div>
-  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Make%20e%20quero%20saber%20mais%20😍" target="_blank">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    Consultar via WhatsApp
-  </a>
-</div><div class="basket-card">
-  <img src="imagens/cesta-cosmeticos.jpg" alt="Cesta de Cosméticos" loading="lazy">
-  <div class="basket-label">Cesta de Cosméticos</div>
-  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Cosméticos%20e%20quero%20saber%20mais%20😍" target="_blank">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    Consultar via WhatsApp
-  </a>
-</div><div class="basket-card">
-  <img src="imagens/sacola-make.jpg" alt="Sacola de Make" loading="lazy">
-  <div class="basket-label">Sacola de Make</div>
-  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Sacola%20de%20Make%20e%20quero%20saber%20mais%20😍" target="_blank">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    Consultar via WhatsApp
-  </a>
-</div><div class="basket-card">
-  <img src="imagens/cesta-make-perfumaria.jpg" alt="Cesta de Make e Perfumaria" loading="lazy">
-  <div class="basket-label">Cesta de Make e Perfumaria</div>
-  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Make%20e%20Perfumaria%20e%20quero%20saber%20mais%20😍" target="_blank">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    Consultar via WhatsApp
-  </a>
-</div><div class="basket-card">
-  <img src="imagens/cesta-make-2.jpg" alt="Cesta de Make" loading="lazy">
-  <div class="basket-label">Cesta de Make</div>
-  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Make%20e%20quero%20saber%20mais%20😍" target="_blank">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-    Consultar via WhatsApp
-  </a>
-</div>
+  <div class="prod-grid">
+<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Make%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
+  <span class="badge">Cesta</span>
+  <div class="card-img-wrap"><img src="imagens/cesta-make.jpg" alt="Cesta de Make" loading="lazy"></div>
+  <div class="card-body">
+    <h3>Cesta de Make</h3>
+    <p class="card-desc">Cesta com maquiagens, balão de coração e laço</p>
+    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
   </div>
-</div>
-
-<!-- GALERIA -->
-<section class="gal">
-  <div class="sec-header"><h2 class="sec-title">📸 Nosso feed</h2><span class="sec-sub">Peça a sua pelo WhatsApp</span></div>
-  <div class="gal-row">
-    <a href="#cestas"><img src="imagens/cesta-make.jpg" alt="Cesta de Make" loading="lazy"></a>
-    <a href="#cestas"><img src="imagens/cesta-cosmeticos.jpg" alt="Cesta de Cosméticos" loading="lazy"></a>
-    <a href="#cestas"><img src="imagens/sacola-make.jpg" alt="Sacola de Make" loading="lazy"></a>
-    <a href="#cestas"><img src="imagens/cesta-make-perfumaria.jpg" alt="Cesta de Make e Perfumaria" loading="lazy"></a>
-    <a href="#cestas"><img src="imagens/cesta-make-2.jpg" alt="Cesta de Make" loading="lazy"></a>
+</a>
+<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Cosm%C3%A9ticos%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
+  <span class="badge">Cesta</span>
+  <div class="card-img-wrap"><img src="imagens/cesta-cosmeticos.jpg" alt="Cesta de Cosméticos" loading="lazy"></div>
+  <div class="card-body">
+    <h3>Cesta de Cosméticos</h3>
+    <p class="card-desc">Cosméticos e perfumaria com urso de pelúcia</p>
+    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
   </div>
-</section>
+</a>
+<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Sacola%20de%20Make%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
+  <span class="badge">Cesta</span>
+  <div class="card-img-wrap"><img src="imagens/sacola-make.jpg" alt="Sacola de Make" loading="lazy"></div>
+  <div class="card-body">
+    <h3>Sacola de Make</h3>
+    <p class="card-desc">Sacola com janela cheia de make</p>
+    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
+  </div>
+</a>
+<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Make%20e%20Perfumaria%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
+  <span class="badge">Cesta</span>
+  <div class="card-img-wrap"><img src="imagens/cesta-make-perfumaria.jpg" alt="Cesta de Make e Perfumaria" loading="lazy"></div>
+  <div class="card-body">
+    <h3>Cesta de Make e Perfumaria</h3>
+    <p class="card-desc">Make e perfumaria em embalagem especial</p>
+    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
+  </div>
+</a>
+<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Make%20%28modelo%202%29%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
+  <span class="badge">Cesta</span>
+  <div class="card-img-wrap"><img src="imagens/cesta-make-2.jpg" alt="Cesta de Make (modelo 2)" loading="lazy"></div>
+  <div class="card-body">
+    <h3>Cesta de Make (modelo 2)</h3>
+    <p class="card-desc">Outro modelo de cesta de make</p>
+    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
+  </div>
+</a>
+</div>
+</div>
 
 <!-- FOOTER -->
 <footer>
@@ -1024,7 +968,6 @@ color:#fff;
       <a href="#carousel">Destaques</a>
       <a href="#produtos">Produtos</a>
       <a href="#cestas">Cestas</a>
-      <a href="acessorios.html">Acessórios</a>
     </div>
     <div class="footer-col">
       <h5>Contato</h5>
