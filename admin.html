@@ -160,6 +160,8 @@ textarea{resize:vertical;min-height:64px}
     </div>
     <div class="toolbar-actions">
       <button class="btn-ghost" id="btn-gh-config" type="button">🔑 Publicação automática</button>
+      <button class="btn-ghost" id="btn-refresh" type="button">🔄 Atualizar</button>
+      <button class="btn-primary" id="btn-publish-now" type="button">📤 Enviar agora</button>
       <label class="btn btn-ghost" for="import-file">↑ Importar JSON</label>
       <input type="file" id="import-file" accept="application/json">
       <button class="btn-ghost" id="btn-copy" type="button">⧉ Copiar JSON</button>
@@ -176,12 +178,14 @@ textarea{resize:vertical;min-height:64px}
     <p class="hint">
       <strong>Como criar o token (uma vez só):</strong><br>
       1. Acesse <strong>github.com/settings/personal-access-tokens/new</strong><br>
-      2. Em "Repository access" escolha "Only select repositories" → selecione <strong>beleza6-99</strong><br>
+      2. Em "Repository access" escolha "Only select repositories" → selecione <strong>beleze699oficial</strong><br>
       3. Em "Permissions" → "Repository permissions" → mude "Contents" para <strong>Read and write</strong><br>
       4. Clique em "Generate token", copie e cole aqui.<br>
       O token fica guardado só neste navegador/celular — se usar outro aparelho, precisa configurar de novo lá também.
     </p>
     <div class="form-actions">
+      <button type="button" class="btn-ghost" id="btn-gh-test">🔍 testar conexão</button>
+      <button type="button" class="btn-ghost" id="btn-gh-link">📱 copiar link p/ outro aparelho</button>
       <button type="button" class="btn-danger" id="btn-gh-remove">remover token</button>
       <button type="button" class="btn-primary" id="btn-gh-save">✓ salvar e conectar</button>
     </div>
@@ -197,6 +201,12 @@ textarea{resize:vertical;min-height:64px}
 
       <label for="f-name">Nome do produto</label>
       <input type="text" id="f-name" placeholder="ex: Gloss Cereja" required>
+
+      <label for="f-cat">Aba do site</label>
+      <select id="f-cat" style="width:100%;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:0.9rem;background:var(--pk1);color:var(--text)">
+        <option value="">Cosméticos</option>
+        <option value="acessorios">Acessórios</option>
+      </select>
 
       <label for="f-price">Preço</label>
       <div class="price-wrap">
@@ -231,6 +241,11 @@ textarea{resize:vertical;min-height:64px}
 
   <div class="list-head">
     <h2>Catálogo <span id="total-count"></span></h2>
+    <select id="cat-filter" style="border:1.5px solid var(--border);border-radius:99px;padding:9px 16px;font-family:inherit;font-size:0.85rem;background:var(--white);color:var(--text)">
+      <option value="todos">Todas as abas</option>
+      <option value="">Cosméticos</option>
+      <option value="acessorios">Acessórios</option>
+    </select>
     <input type="text" id="search" placeholder="Buscar por nome…">
   </div>
 
@@ -244,10 +259,20 @@ textarea{resize:vertical;min-height:64px}
 const STORAGE_KEY = 'beleza699_produtos_admin';
 const GH_TOKEN_KEY = 'beleza699_gh_token';
 const GH_OWNER = 'beleza699';
-const GH_REPO = 'beleza6-99';
+const GH_REPO = 'beleze699oficial';
 const GH_FILE = 'produtos.json';
 let ghBranch = null; // detectado automaticamente na primeira publicação
 let publishing = false;
+let lastPublishError = '';
+
+// Configuração automática vinda do link "copiar link p/ outro aparelho"
+(function () {
+  const m = location.hash.match(/token=([^&]+)/);
+  if (m) {
+    try { localStorage.setItem(GH_TOKEN_KEY, decodeURIComponent(m[1])); } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+})();
 
 let produtos = [];
 let editingId = null;
@@ -257,10 +282,28 @@ let uploadedImageData = null; // base64 (data URI) da foto enviada no form atual
    Cópia do produtos.json direto no código, igual ao index.html. Garante
    que o Painel Admin sempre tenha algo pra mostrar mesmo se o
    produtos.json não estiver acessível no servidor. */
-const PRODUTOS_PADRAO = [{"id":1,"name":"Blush Líquido","price":"R$7,99","image":"BlushLiquido.jpg","description":""},{"id":2,"name":"Modelador de Cachos","price":"R$9,99","image":"Modelador.jpg","description":""},{"id":3,"name":"Esfoliante Labial","price":"R$7,99","image":"EsfolianteLabial.jpg","description":""},{"id":4,"name":"Sombra Líquida","price":"R$7,99","image":"SombraLiquida.jpg","description":""},{"id":5,"name":"Gloss Sarah's Beauty","price":"R$7,99","image":"GlossSara.png","description":""},{"id":6,"name":"Kit 3 Pentes","price":"R$7,99","image":"KitPente.jpg","description":""},{"id":7,"name":"Touca de Cetim","price":"R$7,99","image":"Touca.jpg","description":""},{"id":8,"name":"Gloss de Mel","price":"R$7,99","image":"GlossMel.jpg","description":""},{"id":9,"name":"Gloss Super Pink","price":"R$7,99","image":"GlossSuperPink.png","description":""},{"id":10,"name":"Pó Compacto","price":"R$7,99","image":"pocompacto.png","description":""},{"id":11,"name":"Lip Bunny Triple ✨ Lançamento","price":"R$45,00","image":"LipBunny.png","description":""},{"id":12,"name":"Blush Cremoso","price":"R$7,99","image":"brushcr.png","description":""},{"id":13,"name":"Kit Navalha","price":"R$7,99","image":"Navalha.jpg","description":""},{"id":14,"name":"Presilhas de Flor","price":"R$7,99","image":"PresilhasFlor.jpg","description":""},{"id":15,"name":"Sabonete Líquido Facial","price":"R$7,99","image":"Saboneteliquido.jpg","description":""},{"id":16,"name":"Curvex","price":"R$6,99","image":"Curvex.jpg","description":""},{"id":17,"name":"Delineador Ruby Rose","price":"R$7,99","image":"Delineador.jpg","description":""},{"id":18,"name":"Rímel Colossal","price":"R$7,99","image":"Rimel.jpg","description":""},{"id":19,"name":"Pó Solto Efeito Blindagem","price":"R$7,99","image":"PoFacial.jpg","description":""},{"id":20,"name":"Pó Tapioca","price":"R$7,99","image":"PoTapioca.jpg","description":""},{"id":21,"name":"Rímel Incolor","price":"R$7,99","image":"RimelIncolor.jpg","description":""},{"id":22,"name":"Tiara Esportiva","price":"R$6,99","image":"Tiara.jpg","description":""},{"id":23,"name":"Kit  3 Presilhas Estrela","price":"R$6,99","image":"KitEstrelas.jpg","description":""},{"id":24,"name":"Body Splash","price":"R$8,99","image":"BodySplash.jpg","description":""},{"id":25,"name":"Faixa de Cabelo Sortida","price":"R$6,99","image":"FaixaColorida.png","description":""},{"id":26,"name":"Pó Banana","price":"R$7,99","image":"PoBanana.jpg","description":""},{"id":27,"name":"Adstringente / Tônico / Água Micelar","price":"R$7,99","image":"Ads.jpg","description":""},{"id":28,"name":"Xuxinha Metalizada","price":"R$6,99","image":"XuxaMetal.png","description":""},{"id":29,"name":"Kit Liguinha","price":"R$7,99","image":"KitLiguinha.jpg","description":""},{"id":30,"name":"Lip Honey","price":"R$25,00","image":"LipHoney.png","description":""},{"id":31,"name":"Espelho","price":"R$15,00","image":"Espelho.jpg","description":""},{"id":32,"name":"Kit Pincel","price":"R$25,00","image":"pincel.jpg","description":""},{"id":33,"name":"Pó Compacto Ruby Rose","price":"R$7,99","image":"PoRuby.png","description":""},{"id":34,"name":"Base Matte","price":"R$7,99","image":"base2.jpg","description":""},{"id":35,"name":"Corretivo","price":"R$7,99","image":"Corretivo.jpg","description":""},{"id":36,"name":"Base Adversa","price":"R$7,99","image":"Base.jpg","description":""},{"id":37,"name":"Delineador de Silicone","price":"R$6,99","image":"DelineadorSilicone.jpg","description":""},{"id":38,"name":"Lenço Umedecido","price":"R$7,99","image":"Lenço.jpg","description":""},{"id":39,"name":"Lápis de Olho Marrom/Preto","price":"R$6,99","image":"LapisOlho.jpg","description":""},{"id":40,"name":"Iluminador Líquido","price":"R$7,99","image":"Iluminador.jpg","description":""},{"id":41,"name":"Cola de Cílios","price":"R$6,99","image":"ColaCilios.jpg","description":""},{"id":42,"name":"Cílios Postiços Sabrina Sato","price":"R$7,99","image":"Cilios.jpg","description":""},{"id":43,"name":"Kit Esponjas","price":"R$6,99","image":"KitEsponja.jpg","description":""},{"id":44,"name":"Lápis de Boca","price":"R$6,99","image":"LapisBoca.png","description":""},{"id":45,"name":"Pó facial de Rosa Mosqueta","price":"R$7,99","image":"PoRosa.jpg","description":""},{"id":46,"name":"Bolsa Baguete","price":"R$34,99","image":"Bolsa.png","description":""},{"id":47,"name":"Esfoliante de Corpo","price":"R$8,99","image":"EsfolianteCorpo.png","description":""},{"id":48,"name":"Xuxa de Cetim","price":"R$6,99","image":"XuxaCetim.jpg","description":""}];
+const PRODUTOS_PADRAO = [{"id":1,"name":"Blush Líquido","price":"R$7,99","image":"BlushLiquido.jpg","description":""},{"id":2,"name":"Modelador de Cachos","price":"R$9,99","image":"Modelador.jpg","description":""},{"id":3,"name":"Esfoliante Labial","price":"R$7,99","image":"EsfolianteLabial.jpg","description":""},{"id":4,"name":"Sombra Líquida","price":"R$7,99","image":"SombraLiquida.jpg","description":""},{"id":5,"name":"Gloss Sarah's Beauty","price":"R$7,99","image":"GlossSara.png","description":""},{"id":6,"name":"Kit 3 Pentes","price":"R$7,99","image":"KitPente.jpg","description":""},{"id":7,"name":"Touca de Cetim","price":"R$7,99","image":"Touca.jpg","description":""},{"id":8,"name":"Gloss de Mel","price":"R$7,99","image":"GlossMel.jpg","description":""},{"id":9,"name":"Gloss Super Pink","price":"R$7,99","image":"GlossSuperPink.png","description":""},{"id":10,"name":"Pó Compacto","price":"R$7,99","image":"pocompacto.png","description":""},{"id":12,"name":"Blush Cremoso","price":"R$7,99","image":"brushcr.png","description":""},{"id":13,"name":"Kit Navalha","price":"R$7,99","image":"Navalha.jpg","description":""},{"id":14,"name":"Presilhas de Flor","price":"R$7,99","image":"PresilhasFlor.jpg","description":""},{"id":15,"name":"Sabonete Líquido Facial","price":"R$7,99","image":"Saboneteliquido.jpg","description":""},{"id":16,"name":"Curvex","price":"R$6,99","image":"Curvex.jpg","description":""},{"id":17,"name":"Delineador Ruby Rose","price":"R$7,99","image":"Delineador.jpg","description":""},{"id":18,"name":"Rímel Colossal","price":"R$7,99","image":"Rimel.jpg","description":""},{"id":19,"name":"Pó Solto Efeito Blindagem","price":"R$7,99","image":"PoFacial.jpg","description":""},{"id":20,"name":"Pó Tapioca","price":"R$7,99","image":"PoTapioca.jpg","description":""},{"id":21,"name":"Rímel Incolor","price":"R$7,99","image":"RimelIncolor.jpg","description":""},{"id":22,"name":"Tiara Esportiva","price":"R$6,99","image":"Tiara.jpg","description":""},{"id":23,"name":"Kit  3 Presilhas Estrela","price":"R$6,99","image":"KitEstrelas.jpg","description":""},{"id":24,"name":"Body Splash","price":"R$8,99","image":"BodySplash.jpg","description":""},{"id":25,"name":"Faixa de Cabelo Sortida","price":"R$6,99","image":"FaixaColorida.png","description":""},{"id":26,"name":"Pó Banana","price":"R$7,99","image":"PoBanana.jpg","description":""},{"id":27,"name":"Adstringente / Tônico / Água Micelar","price":"R$7,99","image":"Ads.jpg","description":""},{"id":28,"name":"Xuxinha Metalizada","price":"R$6,99","image":"XuxaMetal.png","description":""},{"id":29,"name":"Kit Liguinha","price":"R$7,99","image":"KitLiguinha.jpg","description":""},{"id":30,"name":"Lip Honey","price":"R$25,00","image":"LipHoney.png","description":""},{"id":31,"name":"Espelho","price":"R$15,00","image":"Espelho.jpg","description":""},{"id":32,"name":"Kit Pincel","price":"R$25,00","image":"pincel.jpg","description":""},{"id":33,"name":"Pó Compacto Ruby Rose","price":"R$7,99","image":"PoRuby.png","description":""},{"id":34,"name":"Base Matte","price":"R$7,99","image":"base2.jpg","description":""},{"id":35,"name":"Corretivo","price":"R$7,99","image":"Corretivo.jpg","description":""},{"id":36,"name":"Base Adversa","price":"R$7,99","image":"Base.jpg","description":""},{"id":37,"name":"Delineador de Silicone","price":"R$6,99","image":"DelineadorSilicone.jpg","description":""},{"id":38,"name":"Lenço Umedecido","price":"R$7,99","image":"Lenço.jpg","description":""},{"id":39,"name":"Lápis de Olho Marrom/Preto","price":"R$6,99","image":"LapisOlho.jpg","description":""},{"id":40,"name":"Iluminador Líquido","price":"R$7,99","image":"Iluminador.jpg","description":""},{"id":41,"name":"Cola de Cílios","price":"R$6,99","image":"ColaCilios.jpg","description":""},{"id":42,"name":"Cílios Postiços Sabrina Sato","price":"R$7,99","image":"Cilios.jpg","description":""},{"id":43,"name":"Kit Esponjas","price":"R$6,99","image":"KitEsponja.jpg","description":""},{"id":44,"name":"Lápis de Boca","price":"R$6,99","image":"LapisBoca.png","description":""},{"id":45,"name":"Pó facial de Rosa Mosqueta","price":"R$7,99","image":"PoRosa.jpg","description":""},{"id":46,"name":"Bolsa Baguete","price":"R$34,99","image":"Bolsa.png","description":""},{"id":47,"name":"Esfoliante de Corpo","price":"R$8,99","image":"EsfolianteCorpo.png","description":""},{"id":48,"name":"Xuxa de Cetim","price":"R$6,99","image":"XuxaCetim.jpg","description":""}];
 
 /* ---------- CARREGAR DADOS ---------- */
 function loadProdutos() {
+  // Se a publicação automática está configurada, a versão que vale é a que
+  // está no GitHub (é o que os outros aparelhos também estão publicando).
+  // Isso evita que o admin abra com uma cópia antiga salva só neste navegador.
+  if (hasGhToken()) {
+    fetchLatestFromGitHub()
+      .then(data => {
+        produtos = data;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos)); } catch (e) {}
+        renderCatalog();
+        updateSyncBadge();
+      })
+      .catch(() => loadProdutosLocalOuArquivo());
+    return;
+  }
+  loadProdutosLocalOuArquivo();
+}
+
+function loadProdutosLocalOuArquivo() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
@@ -287,10 +330,56 @@ function loadProdutos() {
     });
 }
 
-function persist() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos));
+/* ---------- BUSCAR A VERSÃO MAIS RECENTE DIRETO DO GITHUB ---------- */
+async function fetchLatestFromGitHub() {
+  const branch = await detectBranch();
+  const contentsUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`;
+  // Accept "raw" devolve o conteúdo direto (funciona mesmo com arquivo grande
+  // e dispensa decodificar base64 — mais rápido).
+  const res = await ghFetch(`${contentsUrl}?ref=${branch}`, {
+    headers: { 'Accept': 'application/vnd.github.raw+json' }
+  });
+  if (!res.ok) throw new Error('Não consegui buscar o arquivo (status ' + res.status + ')');
+  const parsed = JSON.parse(await res.text());
+  if (!Array.isArray(parsed)) throw new Error('formato inválido');
+  return parsed;
+}
+
+let publishQueued = false;
+/* Mudanças ainda não publicadas. Cada uma é aplicada em cima da versão que
+   está no site NA HORA de publicar, para uma pessoa não apagar o que a outra fez. */
+let pendentes = [];
+function persist(op) {
+  pendentes.push(op);
+  // Cópia local é só um "extra": se o navegador estiver sem espaço
+  // (fotos grandes), NÃO pode impedir a publicação no site.
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos));
+  } catch (e) {
+    console.warn('localStorage cheio, seguindo sem cópia local:', e);
+  }
   updateSyncBadge();
   publishToGitHub();
+}
+
+function aplicarMudancas(base, ops) {
+  let lista = base.map(p => ({ ...p }));
+  for (const op of ops) {
+    if (op.tipo === 'substituir') { lista = op.lista.map(p => ({ ...p })); continue; }
+    if (op.tipo === 'remover') { lista = lista.filter(p => p.id !== op.produto.id); continue; }
+    if (op.tipo === 'adicionar') {
+      // se a outra pessoa já usou esse número, pega o próximo livre
+      if (lista.some(p => p.id === op.produto.id)) {
+        op.produto.id = lista.reduce((m, p) => Math.max(m, p.id || 0), 0) + 1;
+      }
+      lista.push({ ...op.produto });
+      continue;
+    }
+    const alvo = lista.find(p => p.id === op.produto.id);
+    if (alvo) Object.assign(alvo, op.mudou); // só os campos que foram alterados
+    else lista.push({ ...op.produto });
+  }
+  return lista;
 }
 
 function hasGhToken() { return !!localStorage.getItem(GH_TOKEN_KEY); }
@@ -314,7 +403,8 @@ function updateSyncBadge(state) {
   if (state === 'error') {
     el.className = 'sync err';
     el.innerHTML = '<span class="dot"></span> Não consegui publicar automaticamente.';
-    info.textContent = 'Verifique o token em "🔑 Publicação automática", ou baixe o produtos.json e envie manualmente.';
+    const detail = lastPublishError ? ` Detalhe: "${escapeHtml(lastPublishError)}"` : '';
+    info.textContent = 'Verifique o token em "🔑 Publicação automática", ou baixe o produtos.json e envie manualmente.' + detail;
     return;
   }
 
@@ -338,8 +428,12 @@ async function ghFetch(url, options = {}) {
   const token = localStorage.getItem(GH_TOKEN_KEY);
   return fetch(url, {
     ...options,
+    // Sem isso o navegador podia devolver uma resposta guardada em cache,
+    // com um "sha" velho — e aí o GitHub recusava a gravação com erro 409.
+    cache: 'no-store',
     headers: {
       'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
       ...(token ? { 'Authorization': 'Bearer ' + token } : {}),
       ...(options.headers || {})
     }
@@ -349,50 +443,89 @@ async function ghFetch(url, options = {}) {
 async function detectBranch() {
   if (ghBranch) return ghBranch;
   const res = await ghFetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`);
+  if (res.status === 401) throw new Error('Token inválido ou expirado (401). Gere um token novo no GitHub.');
+  if (res.status === 404) throw new Error('Repositório não encontrado (404). O token não tem acesso a "' + GH_OWNER + '/' + GH_REPO + '".');
   if (!res.ok) throw new Error('Não consegui acessar o repositório (status ' + res.status + ')');
   const data = await res.json();
+  // IMPORTANTE: ler o repositório NÃO garante que dá pra gravar nele.
+  // Sem essa checagem, um token só-leitura passava como "conectado" e só
+  // falhava na hora de salvar.
+  if (data.permissions && data.permissions.push === false) {
+    throw new Error('O token só tem permissão de leitura. Gere um token com "Contents: Read and write".');
+  }
   ghBranch = data.default_branch || 'main';
   return ghBranch;
 }
 
 async function publishToGitHub() {
-  if (!hasGhToken() || publishing) return;
+  if (!hasGhToken()) return;
+  // Se já está publicando, guarda o pedido e publica de novo no final,
+  // em vez de perder a alteração silenciosamente.
+  if (publishing) { publishQueued = true; return; }
   publishing = true;
   updateSyncBadge('publishing');
+  const ops = pendentes.splice(0);
   try {
     const branch = await detectBranch();
     const contentsUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`;
+    let lista, put;
 
-    let sha;
-    const cur = await ghFetch(`${contentsUrl}?ref=${branch}`);
-    if (cur.ok) {
-      const curData = await cur.json();
-      sha = curData.sha;
-    } else if (cur.status !== 404) {
-      throw new Error('Não consegui checar o arquivo atual (status ' + cur.status + ')');
+    // Até 3 tentativas: 409/422 = a outra pessoa publicou no meio do caminho.
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      // O "sha" é lido ANTES do conteúdo: se algo mudar entre os dois, o
+      // GitHub recusa a gravação e tentamos de novo.
+      const cur = await ghFetch(`${contentsUrl}?ref=${branch}&t=${Date.now()}`);
+      if (!cur.ok) throw new Error('Não consegui checar o arquivo atual (status ' + cur.status + ')');
+      const sha = (await cur.json()).sha;
+      lista = aplicarMudancas(await fetchLatestFromGitHub(), ops);
+
+      // Fotos novas (base64) são enviadas como arquivos em /imagens e o
+      // produtos.json guarda só o caminho.
+      for (const prod of lista) {
+        if (!(prod.image || '').startsWith('data:image')) continue;
+        const path = `imagens/produto-${prod.id}-${Date.now()}.jpg`;
+        const up = await ghFetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`, {
+          method: 'PUT',
+          body: JSON.stringify({ message: 'Foto do produto ' + prod.id, content: prod.image.split(',')[1], branch })
+        });
+        if (!up.ok) {
+          const e = await up.json().catch(() => ({}));
+          throw new Error('Falha ao enviar a foto de "' + prod.name + '": ' + (e.message || up.status));
+        }
+        prod.image = path;
+      }
+
+      put = await ghFetch(contentsUrl, {
+        method: 'PUT',
+        body: JSON.stringify({ message: 'Atualiza catálogo via Painel Admin', content: utf8ToBase64(JSON.stringify(lista, null, 2)), branch, sha })
+      });
+      if (put.status !== 409 && put.status !== 422) break;
     }
 
-    const body = {
-      message: 'Atualiza catálogo via Painel Admin',
-      content: utf8ToBase64(JSON.stringify(produtos, null, 2)),
-      branch
-    };
-    if (sha) body.sha = sha;
-
-    const put = await ghFetch(contentsUrl, { method: 'PUT', body: JSON.stringify(body) });
     if (!put.ok) {
       const errData = await put.json().catch(() => ({}));
+      if (put.status === 401) throw new Error('Token inválido ou expirado (401). Gere um token novo.');
+      if (put.status === 403) throw new Error('Token sem permissão de escrita (403). Precisa de "Contents: Read and write".');
+      if (put.status === 404) throw new Error('Repositório ou arquivo não encontrado (404). Confira as permissões do token.');
       throw new Error(errData.message || ('status ' + put.status));
     }
 
+    produtos = aplicarMudancas(lista, pendentes);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos)); } catch (e) {}
+    renderCatalog();
+
+    lastPublishError = '';
     updateSyncBadge('published');
     showToast('✅ Catálogo publicado no site!');
   } catch (err) {
+    pendentes.unshift(...ops); // guarda para tentar de novo
     console.error('Falha ao publicar no GitHub:', err);
+    lastPublishError = err.message || String(err);
     updateSyncBadge('error');
-    showToast('⚠️ Não consegui publicar automaticamente — confira o token.');
+    showToast('⚠️ Falha ao publicar: ' + lastPublishError);
   } finally {
     publishing = false;
+    if (publishQueued) { publishQueued = false; if (pendentes.length) publishToGitHub(); }
   }
 }
 
@@ -449,7 +582,9 @@ function renderCatalog() {
   const catalog = document.getElementById('catalog');
   const search = document.getElementById('search').value.trim().toLowerCase();
 
-  const filtered = produtos.filter(p => !search || (p.name || '').toLowerCase().includes(search));
+  const aba = document.getElementById('cat-filter').value;
+  const filtered = produtos.filter(p => (aba === 'todos' || (p.categoria || '') === aba) &&
+    (!search || (p.name || '').toLowerCase().includes(search)));
 
   document.getElementById('total-count').textContent =
     produtos.length ? `(${filtered.length} de ${produtos.length})` : '';
@@ -531,7 +666,11 @@ document.getElementById('btn-gh-config').addEventListener('click', () => {
 });
 
 document.getElementById('btn-gh-save').addEventListener('click', async () => {
-  const token = document.getElementById('gh-token').value.trim();
+  // Colar no celular costuma trazer espaços, quebras de linha e caracteres
+  // invisíveis junto — isso fazia o token ser recusado sem explicação.
+  const token = document.getElementById('gh-token').value
+    .replace(/[\s\u200B-\u200D\uFEFF]/g, '')
+    .trim();
   const msg = document.getElementById('gh-msg');
   msg.className = 'msg'; msg.textContent = '';
   if (!token) {
@@ -540,18 +679,96 @@ document.getElementById('btn-gh-save').addEventListener('click', async () => {
     return;
   }
   localStorage.setItem(GH_TOKEN_KEY, token);
+  document.getElementById('gh-token').value = token;
   msg.className = 'msg ok';
-  msg.textContent = 'Verificando acesso…';
+  msg.textContent = 'Verificando acesso e permissão de escrita…';
   try {
     ghBranch = null;
     await detectBranch();
     msg.className = 'msg ok';
-    msg.textContent = '✓ Conectado! A partir de agora, tudo que você salvar é publicado automaticamente.';
+    msg.textContent = '✓ Conectado com permissão de escrita! Tudo que você salvar vai para o site.';
     updateSyncBadge();
   } catch (err) {
     msg.className = 'msg err';
-    msg.textContent = 'Token salvo, mas não consegui acessar o repositório. Confira as permissões (Contents: Read and write) e o nome do repositório.';
+    msg.textContent = '✗ ' + (err.message || 'Não consegui acessar o repositório.');
   }
+});
+
+document.getElementById('btn-refresh').addEventListener('click', async () => {
+  const btn = document.getElementById('btn-refresh');
+  const original = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '🔄 Atualizando…';
+  try {
+    let data;
+    if (hasGhToken()) {
+      data = await fetchLatestFromGitHub();
+    } else {
+      const r = await fetch('produtos.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('status ' + r.status);
+      data = await r.json();
+    }
+    produtos = (Array.isArray(data) && data.length) ? data : produtos;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos)); } catch (e) {}
+    if (editingId !== null) resetForm();
+    renderCatalog();
+    updateSyncBadge();
+    showToast('🔄 Catálogo atualizado com a versão publicada agora.');
+  } catch (err) {
+    console.error('Falha ao atualizar:', err);
+    showToast('⚠️ Não consegui buscar a versão mais recente.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = original;
+  }
+});
+
+document.getElementById('btn-publish-now').addEventListener('click', () => {
+  if (!hasGhToken()) {
+    showToast('Configure a "🔑 Publicação automática" antes de enviar.');
+    ghConfigBox.style.display = 'block';
+    document.getElementById('gh-token').value = localStorage.getItem(GH_TOKEN_KEY) || '';
+    ghConfigBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  if (!pendentes.length) {
+    if (!confirm('Isso troca TODO o catálogo do site pela lista deste aparelho. Continuar?')) return;
+    pendentes.push({ tipo: 'substituir', lista: produtos });
+  }
+  publishToGitHub();
+});
+
+document.getElementById('btn-gh-test').addEventListener('click', async () => {
+  const msg = document.getElementById('gh-msg');
+  const out = [];
+  const show = (ok) => { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.style.whiteSpace = 'pre-line'; msg.textContent = out.join('\n'); };
+  const typed = document.getElementById('gh-token').value.trim();
+  if (typed) localStorage.setItem(GH_TOKEN_KEY, typed);
+  out.push('Endereço da página: ' + location.protocol + '//' + (location.host || '(arquivo local)'));
+  if (location.protocol === 'file:') out.push('⚠️ Página aberta como ARQUIVO do aparelho. Abra pelo link do site.');
+  if (!hasGhToken()) { out.push('✗ 1) Token: NÃO configurado neste aparelho.'); show(false); return; }
+  out.push('✓ 1) Token: presente (' + localStorage.getItem(GH_TOKEN_KEY).length + ' caracteres)');
+  try {
+    const r = await ghFetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`);
+    out.push((r.ok ? '✓' : '✗') + ' 2) Repositório ' + GH_OWNER + '/' + GH_REPO + ': status ' + r.status);
+    if (!r.ok) { out.push(r.status === 404 ? '→ Nome do repositório errado OU token sem acesso a ele.' : r.status === 401 ? '→ Token inválido/expirado.' : ''); show(false); return; }
+    const d = await r.json();
+    out.push((d.permissions && d.permissions.push === false ? '✗' : '✓') + ' 3) Permissão de escrita: ' + (d.permissions ? d.permissions.push : 'não informado'));
+    out.push('✓ 4) Branch: ' + d.default_branch);
+    const f = await ghFetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}?ref=${d.default_branch}`);
+    out.push((f.ok ? '✓' : '✗') + ' 5) produtos.json no repositório: status ' + f.status);
+    show(d.permissions ? d.permissions.push !== false && f.ok : f.ok);
+  } catch (e) {
+    out.push('✗ Erro de rede: ' + (e.message || e)); show(false);
+  }
+});
+
+document.getElementById('btn-gh-link').addEventListener('click', async () => {
+  const t = localStorage.getItem(GH_TOKEN_KEY);
+  if (!t) { showToast('Conecte o token primeiro.'); return; }
+  const link = location.href.split('#')[0] + '#token=' + encodeURIComponent(t);
+  try { await navigator.clipboard.writeText(link); showToast('Link copiado! Abra no outro aparelho. Trate como senha.'); }
+  catch (e) { prompt('Copie este link e abra no outro aparelho (trate como senha):', link); }
 });
 
 document.getElementById('btn-gh-remove').addEventListener('click', () => {
@@ -567,11 +784,14 @@ document.getElementById('product-form').addEventListener('submit', e => {
   e.preventDefault();
 
   const name  = document.getElementById('f-name').value.trim();
-  const price = document.getElementById('f-price').value.trim();
+  let price = document.getElementById('f-price').value.trim();
+  const num = price.replace(/^R\$\s*/i, '').replace('.', ',');
+  if (/^\d+(,\d{1,2})?$/.test(num)) price = 'R$' + Number(num.replace(',', '.')).toFixed(2).replace('.', ',');
   const desc  = document.getElementById('f-desc').value.trim();
   const imageField = document.getElementById('f-image').value.trim();
   const image = uploadedImageData || imageField;
   const msg = document.getElementById('form-msg');
+  const categoria = document.getElementById('f-cat').value;
 
   msg.className = 'msg';
   msg.textContent = '';
@@ -582,16 +802,25 @@ document.getElementById('product-form').addEventListener('submit', e => {
     return;
   }
 
+  let op;
   if (editingId !== null) {
     const p = produtos.find(p => p.id === editingId);
-    if (p) Object.assign(p, { name, price, image, description: desc });
+    if (p) {
+      const novo = { name, price, image, description: desc, categoria };
+      const mudou = {};
+      for (const k in novo) if ((p[k] || '') !== novo[k]) mudou[k] = novo[k];
+      Object.assign(p, mudou);
+      op = { tipo: 'editar', produto: p, mudou };
+    }
     showToast('Produto atualizado!');
   } else {
-    produtos.push({ id: nextId(), name, price, image, description: desc });
+    const p = { id: nextId(), name, price, image, description: desc, categoria };
+    produtos.push(p);
+    op = { tipo: 'adicionar', produto: p };
     showToast('Produto adicionado!');
   }
 
-  persist();
+  if (op) persist(op);
   renderCatalog();
   resetForm();
 });
@@ -605,6 +834,7 @@ function startEdit(id) {
   document.getElementById('f-id').value = p.id;
   document.getElementById('f-name').value = p.name || '';
   document.getElementById('f-price').value = p.price || '';
+  document.getElementById('f-cat').value = p.categoria || '';
   document.getElementById('f-desc').value = p.description || '';
 
   if ((p.image || '').startsWith('data:')) {
@@ -647,8 +877,8 @@ function deleteProduto(id) {
   const p = produtos.find(p => p.id === id);
   if (!p) return;
   if (!confirm(`Remover "${p.name}" do catálogo?`)) return;
-  produtos = produtos.filter(p => p.id !== id);
-  persist();
+  produtos = produtos.filter(x => x.id !== id);
+  persist({ tipo: 'remover', produto: p });
   if (editingId === id) resetForm();
   renderCatalog();
   showToast('Produto removido.');
@@ -656,6 +886,7 @@ function deleteProduto(id) {
 
 /* ---------- BUSCA ---------- */
 document.getElementById('search').addEventListener('input', renderCatalog);
+document.getElementById('cat-filter').addEventListener('change', renderCatalog);
 
 /* ---------- EXPORTAR / IMPORTAR ---------- */
 document.getElementById('btn-download').addEventListener('click', () => {
@@ -687,7 +918,7 @@ document.getElementById('import-file').addEventListener('change', e => {
       const data = JSON.parse(evt.target.result);
       if (!Array.isArray(data)) throw new Error('formato inválido');
       produtos = data;
-      persist();
+      persist({ tipo: 'substituir', lista: data });
       renderCatalog();
       showToast('Catálogo importado com sucesso!');
     } catch (err) {
