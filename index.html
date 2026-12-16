@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Beleza 6,99 — Cosméticos Acessíveis</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fraunces:wght@900&family=Josefin+Sans:wght@400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -716,14 +716,176 @@ color:#fff;
 @media(max-width:480px){
   .car-slide{flex:0 0 calc(80% - 6px)}
 }
-.cesta-card{text-decoration:none;color:inherit;cursor:pointer}
-.cesta-card .card-img-wrap img{object-position:center}
+
+/* ABA ACESSÓRIOS */
+.acc-banner{display:none;background:#cb1069;margin-bottom:32px}
+.acc-banner svg{display:block;width:100%;max-width:640px;margin:0 auto}
+body.tab-acessorios .acc-banner{display:block}
+body.tab-acessorios :is(.hero,#carousel,.cat-pills,.divider,#cestas){display:none}
+
+/* CORES DA ABA ACESSÓRIOS: visual clean, amarelo só na capa */
+body.tab-acessorios{--mg:#cb1069;--mg2:#a90b56;--rs:#ffa9ce;background:#fff8fb}
+.tab-acessorios .announce{background:var(--mg);animation:none}
+.tab-acessorios header{box-shadow:none;border-bottom:1px solid #ffe0ee}
+.tab-acessorios .logo,.tab-acessorios .logo span{color:var(--mg)}
+.tab-acessorios :is(.nav-desktop a,.nav-mobile a){color:var(--mg2)}
+.tab-acessorios :is(.nav-desktop a.active,.nav-desktop a:hover,.nav-mobile a:hover){background:#ffe3f0;color:var(--mg)}
+.tab-acessorios .hamburger span{background:var(--mg)}
+.tab-acessorios :is(.btn-cart-hdr,.cart-fab){background:var(--mg)}
+.tab-acessorios .hdr-badge{color:var(--mg)}
+.tab-acessorios .fab-badge{background:var(--rs);color:var(--mg2)}
+.tab-acessorios .search-wrap input{border:1px solid var(--rs)}
+.tab-acessorios .search-wrap input:focus{border-color:var(--mg)}
+.tab-acessorios .card{border:1px solid #ffe0ee}
+.tab-acessorios .card:hover{border-color:var(--rs);box-shadow:0 10px 28px rgba(203,16,105,.12)}
+.tab-acessorios .card-body h3{color:#4a1030}
+.tab-acessorios .price{color:var(--mg);font-size:.95rem}
+.tab-acessorios .btn-add-cart:not(.added){background:#fff;color:var(--mg);border:1.5px solid var(--mg)}
+.tab-acessorios .btn-add-cart:not(.added):hover{background:var(--mg);color:#fff;opacity:1}
+.tab-acessorios footer{background:var(--mg)}
+.tab-acessorios .toast{background:var(--mg)}
+/* MARCAS */
+.marcas-sec{max-width:1280px;margin:0 auto;padding:0 24px 40px}
+.marcas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.marca{display:flex;align-items:center;gap:22px;padding:22px;background:var(--white);border:1.5px solid var(--border);border-radius:18px;transition:transform .25s,box-shadow .25s}
+.marca:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(212,58,119,.14)}
+.marca-arte{flex:0 0 110px;height:110px;padding:8px;border-radius:50%;color:var(--pk5);background:var(--pk1);border:1.5px dashed var(--pk3)}
+.marca-arte svg{width:100%;height:100%}
+.marca h3{font-size:1.15rem;font-weight:900;color:var(--pk5)}
+.marca p{font-size:.82rem;font-weight:600;color:var(--muted);margin:2px 0 12px}
+.marca a{display:inline-block;background:#25D366;color:#fff;text-decoration:none;font-size:.78rem;font-weight:800;padding:10px 18px;border-radius:99px}
+.marca a:hover{background:#1ebe5d}
+@media(max-width:720px){.marcas-sec .sec-header{flex-direction:column;align-items:flex-start;gap:4px}.marcas-grid{grid-template-columns:1fr}.marca{gap:16px;padding:18px}.marca-arte{flex-basis:88px;height:88px}}
+/* acabamento da seção de marcas */
+.marcas-sec{padding-top:16px;padding-bottom:64px}
+.marcas-sec .sec-header{flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:30px}
+.marcas-sec .sec-title{display:block;font-family:'Fraunces',Georgia,serif;font-size:clamp(1.7rem,5vw,2.3rem);color:var(--pk6)}
+.marcas-sec .sec-title::before,.marcas-sec .sec-title::after{content:'✦';font-size:.8rem;color:var(--pk4);margin:0 6px}
+.marcas-sec .sec-sub{letter-spacing:.3px}
+.marcas-grid{max-width:920px;margin:0 auto;gap:24px}
+.marca{position:relative;padding:28px;border:1px solid var(--pk2);border-radius:24px;background:linear-gradient(135deg,#fff 55%,#fff0f6);box-shadow:0 8px 30px rgba(168,36,90,.07)}
+.marca::after{content:'';position:absolute;inset:7px;border:1px solid rgba(244,114,160,.25);border-radius:18px;pointer-events:none}
+.marca-info{position:relative;z-index:1}
+.marca-arte{border:none;padding:14px;color:var(--pk6);background:linear-gradient(145deg,#ffe3ee,#ffc9dc);box-shadow:0 0 0 5px #fff,0 0 0 6px var(--pk3)}
+.marca h3{font-family:'Fraunces',Georgia,serif;font-size:1.35rem;color:var(--pk6)}
+.marca p{margin:4px 0 16px}
+.marca a{background:linear-gradient(135deg,var(--pk4),var(--pk5));padding:10px 20px;box-shadow:0 6px 16px rgba(255,82,118,.25);transition:transform .2s}
+.marca a:hover{background:linear-gradient(135deg,var(--pk5),var(--pk6));transform:translateY(-2px)}
+@media(max-width:720px){.marca{padding:24px 20px;gap:20px}.marca-arte{flex-basis:84px;height:84px;padding:10px}.marca a{font-size:.72rem;padding:10px 14px}}
+body.tab-acessorios .marcas-sec{display:none}
+/* VITRINE DE ACESSÓRIOS */
+.vitrine-topo{display:none;max-width:920px;margin:0 auto 34px;padding:0 20px;text-align:center}
+.tab-acessorios .vitrine-topo{display:block}
+.vitrine-topo p{font-size:.92rem;line-height:1.7;color:#7a5a68;max-width:460px;margin:0 auto 20px}
+.vitrine-tipos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.tipo{font-family:'Nunito',sans-serif;font-size:.78rem;font-weight:800;padding:9px 18px;border-radius:99px;border:1px solid #ffc4dc;background:#fff;color:#a90b56;cursor:pointer}
+.tipo.active{background:#cb1069;border-color:#cb1069;color:#fff}
+.tab-acessorios .filters-section{max-width:480px;padding-bottom:24px;text-align:center}
+.tab-acessorios .search-wrap{margin:0 auto}
+.tab-acessorios .prod-section{max-width:1080px}
+.tab-acessorios .prod-grid{grid-template-columns:repeat(3,1fr);gap:40px 26px}
+.tab-acessorios .card{background:none;border:none;border-radius:0;overflow:visible;text-align:center}
+.tab-acessorios .card:hover{box-shadow:none}
+.tab-acessorios .card-img-wrap{aspect-ratio:3/4;border-radius:200px 200px 18px 18px;border:6px solid #fff;outline:1px solid #ffb7d3;box-shadow:0 12px 30px rgba(203,16,105,.12)}
+.tab-acessorios .card-body{align-items:center;padding:18px 6px 0}
+.tab-acessorios .card-body h3{font-family:'Fraunces',Georgia,serif;font-size:1.02rem;font-weight:900;color:#8c0e4b}
+.tab-acessorios .card-body h3::after{content:'✦';display:block;margin-top:6px;font-size:.7rem;color:#f472a0}
+.tab-acessorios .sem-preco .price{display:none}
+.tab-acessorios .card .btn-add-cart{margin-top:auto;padding:10px 22px}
+@media(max-width:680px){.tab-acessorios .prod-grid{grid-template-columns:repeat(2,1fr);gap:30px 14px}.tab-acessorios .card-img-wrap{border-width:4px}.tab-acessorios .card-body h3{font-size:.88rem}.tab-acessorios .card .btn-add-cart{padding:9px 12px;font-size:.72rem}}
+
+/* ═══ ACESSÓRIOS · REFINAMENTO "JOALHERIA" ═══ */
+body.tab-acessorios{--gold:#c9a24b;--gold2:#e8cf8f;--wine:#6e0a3e;background:radial-gradient(1200px 500px at 50% -80px,#ffe9f3 0,transparent 70%),linear-gradient(#fffaf7,#fff6f9)}
+.acc-banner{background:linear-gradient(135deg,#5c0833 0%,#a30d58 48%,#cb1069 100%);margin-bottom:44px;padding:34px 18px;position:relative;overflow:hidden}
+.acc-banner::before,.acc-banner::after{content:'';position:absolute;border-radius:50%;border:1px solid rgba(232,207,143,.28);pointer-events:none}
+.acc-banner::before{width:360px;height:360px;left:-110px;top:-190px}
+.acc-banner::after{width:460px;height:460px;right:-170px;bottom:-290px}
+.acc-frame{position:relative;max-width:620px;margin:0 auto;padding:30px 20px 28px;text-align:center;border:1px solid rgba(232,207,143,.7);outline:1px solid rgba(232,207,143,.25);outline-offset:6px;border-radius:200px 200px 14px 14px;background:rgba(255,255,255,.04)}
+.acc-orn{display:block;font-size:.7rem;letter-spacing:3px;color:var(--gold2);margin-bottom:10px}
+.acc-kicker{font-family:'Josefin Sans',sans-serif;font-size:.68rem;letter-spacing:5px;text-transform:uppercase;color:#ffd3e6;margin-bottom:6px}
+.acc-title{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(2.3rem,8vw,4rem);line-height:1;color:#fff;letter-spacing:1px}
+.acc-title em{display:block;font-style:normal;font-weight:900;background:linear-gradient(90deg,#e8cf8f,#fff3cf 45%,#c9a24b);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+.acc-line{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 10px;max-width:260px}
+.acc-line i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.acc-line i:last-child{transform:scaleX(-1)}
+.acc-line b{color:var(--gold2);font-size:.8rem;font-weight:400}
+.acc-sub{font-family:'Josefin Sans',sans-serif;font-size:.72rem;letter-spacing:4px;text-transform:uppercase;color:#ffe3f0}
+
+.vitrine-topo{margin-bottom:40px}
+.vitrine-h{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(2rem,6vw,2.7rem);color:var(--wine);line-height:1.1;margin-bottom:6px}
+.vitrine-h::after{content:'';display:block;width:56px;height:1px;background:var(--gold);margin:12px auto 14px}
+.vitrine-topo p{color:#8a6577;font-size:.9rem}
+.vitrine-tipos{gap:4px 26px;margin-top:6px}
+.tipo{background:none;border:none;border-bottom:1.5px solid transparent;border-radius:0;padding:8px 2px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.74rem;letter-spacing:2.4px;text-transform:uppercase;color:#8a6577;transition:color .2s,border-color .2s}
+.tipo:hover{color:var(--mg)}
+.tipo.active{background:none;border-color:var(--gold);color:var(--wine)}
+
+.tab-acessorios .prod-grid{gap:54px 30px}
+.tab-acessorios .card{transition:transform .35s}
+.tab-acessorios .card:hover{transform:translateY(-6px)}
+.tab-acessorios .card-img-wrap{position:relative;border:0;outline:0;padding:8px;background:linear-gradient(160deg,var(--gold2),var(--gold) 45%,#f3e2b3);border-radius:200px 200px 20px 20px;box-shadow:0 18px 38px rgba(110,10,62,.16)}
+.tab-acessorios .card-img-wrap::after{content:'';position:absolute;inset:8px;border-radius:192px 192px 13px 13px;box-shadow:inset 0 0 0 2px #fff;pointer-events:none}
+.tab-acessorios .card-img-wrap img{border-radius:192px 192px 13px 13px}
+.tab-acessorios .card-body{padding:22px 8px 0;gap:0}
+.tab-acessorios .card-body h3{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:1.3rem;line-height:1.2;color:var(--wine);letter-spacing:.2px}
+.tab-acessorios .card-body h3::after{content:'';width:34px;height:1px;background:var(--gold);margin:10px auto 0;font-size:0}
+.tab-acessorios .card-desc{font-size:.78rem;color:#8a6577;margin-top:8px}
+.tab-acessorios .card .btn-add-cart{margin-top:16px;padding:11px 26px;border-radius:0;font-family:'Nunito',sans-serif;font-weight:800;font-size:.7rem;letter-spacing:2.6px;text-transform:uppercase;border:1px solid var(--wine);color:var(--wine)}
+.tab-acessorios .card .btn-add-cart:not(.added){border:1px solid var(--wine);color:var(--wine);background:transparent}
+.tab-acessorios .card .btn-add-cart:not(.added):hover{background:var(--wine);color:var(--gold2);border-color:var(--wine)}
+.tab-acessorios .search-wrap input{border-radius:0;border:0;border-bottom:1px solid var(--gold);background:transparent;text-align:center}
+@media(max-width:680px){
+  .acc-banner{padding:24px 14px;margin-bottom:32px}
+  .acc-frame{padding:26px 14px 22px;outline-offset:4px}
+  .acc-kicker,.acc-sub{letter-spacing:2.6px;font-size:.6rem}
+  .vitrine-tipos{gap:2px 16px}.tipo{font-size:.64rem;letter-spacing:1.6px}
+  .tab-acessorios .card-img-wrap{padding:5px}.tab-acessorios .card-img-wrap::after{inset:5px}
+  .tab-acessorios .card-body h3{font-size:1.05rem}
+  .tab-acessorios .card .btn-add-cart{padding:10px 8px;font-size:.56rem;letter-spacing:1px;white-space:nowrap;width:100%;max-width:150px;justify-content:center}
+}
+
+/* ═══ ACESSÓRIOS · BRILHO, DIFERENCIAIS, SELOS, COR ═══ */
+body.tab-acessorios{background:radial-gradient(900px 420px at 15% 520px,#ffd3e6 0,transparent 70%),radial-gradient(900px 420px at 90% 1100px,#ffdcec 0,transparent 70%),linear-gradient(#ffeaf3,#ffe0ee)}
+.acc-banner .spark{position:absolute;color:var(--gold2);pointer-events:none;animation:twk 3.2s ease-in-out infinite;text-shadow:0 0 10px rgba(232,207,143,.8)}
+.spark.s1{left:9%;top:22%;font-size:1.1rem}.spark.s2{left:20%;top:70%;font-size:.8rem;animation-delay:.8s}
+.spark.s3{right:10%;top:26%;font-size:1.4rem;animation-delay:1.4s}.spark.s4{right:22%;top:74%;font-size:.9rem;animation-delay:2s}
+.spark.s5{left:48%;top:8%;font-size:.7rem;animation-delay:.4s}
+@keyframes twk{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+.acc-frame{backdrop-filter:blur(1px);box-shadow:0 0 60px rgba(232,207,143,.12) inset}
+.acc-title em{background-size:200% 100%;animation:shine 5s linear infinite}
+@keyframes shine{0%{background-position:0 0}100%{background-position:200% 0}}
+
+.acc-perks{display:none;max-width:920px;margin:-56px auto 44px;padding:0 18px;position:relative;z-index:2;grid-template-columns:repeat(3,1fr);gap:14px}
+.tab-acessorios .acc-perks{display:grid}
+.perk{text-align:center;background:#fff;border:1px solid var(--gold2);border-radius:18px;padding:16px 10px 14px;box-shadow:0 14px 30px rgba(110,10,62,.14);position:relative}
+.perk::after{content:'';position:absolute;inset:4px;border:1px solid rgba(201,162,75,.3);border-radius:14px;pointer-events:none}
+.perk span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#fff;font-size:1rem;margin-bottom:8px;box-shadow:0 4px 10px rgba(201,162,75,.4)}
+.perk b{display:block;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:.95rem;color:var(--wine)}
+.perk small{display:block;font-size:.72rem;color:#8a6577;margin-top:2px}
+.tab-acessorios .acc-banner{padding-bottom:76px}
+
+.tab-acessorios .card-img-wrap{overflow:hidden}
+.tab-acessorios .card-img-wrap::before{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);z-index:2;pointer-events:none}
+.tab-acessorios .card:hover .card-img-wrap::before{left:130%;transition:left .8s}
+.selo{position:absolute;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,var(--wine),#a30d58);color:var(--gold2);border:1px solid var(--gold2);font-family:'Nunito',sans-serif;font-weight:800;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:99px;box-shadow:0 6px 14px rgba(110,10,62,.35)}
+.tab-acessorios .card{padding:14px 12px 22px;background:rgba(255,255,255,.55);border:1px solid rgba(201,162,75,.35);border-radius:26px 26px 14px 14px}
+.tab-acessorios .card:hover{background:rgba(255,255,255,.85);box-shadow:0 20px 40px rgba(110,10,62,.12)}
+.tab-acessorios .card-img-wrap{overflow:hidden}
+@media(max-width:680px){
+  .acc-perks{grid-template-columns:1fr;gap:8px;margin-top:-50px}
+  .perk{display:grid;grid-template-columns:36px 1fr;column-gap:12px;text-align:left;align-items:center;padding:10px 14px}
+  .perk span{grid-row:1/3;margin:0}
+  .selo{bottom:14px;font-size:.52rem;padding:5px 10px}
+  .tab-acessorios .card{padding:8px 6px 16px}
+}
+.cart-drawer.open ~ .toast{opacity:0;pointer-events:none}
+.btn-acc-wa{text-decoration:none}
 </style>
 </head>
 <body>
 
 <!-- ANNOUNCE -->
-<div class="announce">🌸 Novidade: Lip Bunny Triple chegou! &nbsp;|&nbsp; Cosméticos a partir de R$6,99 💕</div>
+<div class="announce">🌸 Cosméticos a partir de R$6,99 💕</div>
 
 <!-- HEADER -->
 <header>
@@ -732,9 +894,11 @@ color:#fff;
 
     <!-- Desktop nav -->
     <nav class="nav-desktop">
+      <a href="#marcas">Marcas</a>
       <a href="#carousel" class="active">Destaque</a>
       <a href="#produtos">Produtos</a>
       <a href="#cestas">Cestas</a>
+      <a href="#acessorios">Acessórios</a>
       <a href="https://wa.me/558496801092" target="_blank">Contato</a>
     </nav>
 
@@ -757,6 +921,7 @@ color:#fff;
   <a href="#carousel" onclick="closeMenu()">✨ Destaques</a>
   <a href="#produtos" onclick="closeMenu()">🛍️ Produtos</a>
   <a href="#cestas"  onclick="closeMenu()">🎁 Cestas</a>
+  <a href="#acessorios" onclick="closeMenu()">💍 Acessórios</a>
   <div class="nav-mobile-divider"></div>
   <a href="https://wa.me/558496801092" target="_blank" onclick="closeMenu()">💬 Falar no WhatsApp</a>
 </nav>
@@ -771,6 +936,49 @@ color:#fff;
     Ver todos os produtos
   </a>
 </div>
+
+<div class="acc-banner">
+  <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span><span class="spark s5">✦</span>
+  <div class="acc-frame">
+    <span class="acc-orn">✦ &nbsp; ✧ &nbsp; ✦</span>
+    <p class="acc-kicker">Beleza 6,99 apresenta</p>
+    <h2 class="acc-title">Beleza <em>Acessórios</em></h2>
+    <span class="acc-line"><i></i><b>✦</b><i></i></span>
+    <p class="acc-sub">Peças que completam o seu estilo</p>
+  </div>
+</div>
+
+<div class="acc-perks">
+  <div class="perk"><span>✦</span><b>Peças selecionadas</b><small>com acabamento delicado</small></div>
+  <div class="perk"><span>❀</span><b>Pronto para presente</b><small>embalagem com carinho</small></div>
+  <div class="perk"><span>✆</span><b>Atendimento no WhatsApp</b><small>valores e dúvidas na hora</small></div>
+</div>
+
+<!-- MARCAS -->
+<section class="marcas-sec" id="marcas">
+  <div class="sec-header">
+    <h2 class="sec-title">Marcas que amamos</h2>
+    <span class="sec-sub">Trabalhamos com Bruna Tavares, Boca Rosa e outras</span>
+  </div>
+  <div class="marcas-grid">
+    <article class="marca">
+      <div class="marca-arte"><svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="lsB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a1448"/><stop offset=".5" stop-color="#c2256a"/><stop offset="1" stop-color="#7a0b3f"/></linearGradient><linearGradient id="lsG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a24b"/><stop offset=".45" stop-color="#f3e2b3"/><stop offset="1" stop-color="#b98f35"/></linearGradient><linearGradient id="lsP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a95"/><stop offset=".55" stop-color="#e0306f"/><stop offset="1" stop-color="#b5185a"/></linearGradient></defs><path d="M44 62V34L64 18Q68 16 68 21V62Z" fill="url(#lsP)" stroke="#8a1448" stroke-width="1.2"/><path d="M50 58V38" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><rect x="40" y="62" width="32" height="16" rx="2" fill="url(#lsG)" stroke="#b98f35" stroke-width="1.2"/><rect x="36" y="78" width="40" height="30" rx="4" fill="url(#lsB)" stroke="#6e0a3e" stroke-width="1.2"/><path d="M36 86H76" stroke="#e8cf8f" stroke-width="1.5"/><path d="M44 92V104" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><path d="M92 28q2 9 11 11q-9 2-11 11q-2-9-11-11q9-2 11-11Z" fill="#e8cf8f" stroke="#c9a24b" stroke-width="1"/><path d="M20 44q1.5 5 6.5 6.5q-5 1.5-6.5 6.5q-1.5-5-6.5-6.5q5-1.5 6.5-6.5Z" fill="#e8cf8f" stroke="#c9a24b" stroke-width="1"/><circle cx="98" cy="88" r="2" fill="#f472a0"/></svg></div>
+      <div class="marca-info">
+      <h3>Bruna Tavares</h3>
+      <p>Consulte os produtos disponíveis</p>
+      <a href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Quero%20saber%20quais%20produtos%20Bruna%20Tavares%20voc%C3%AAs%20t%C3%AAm%20dispon%C3%ADveis%20%F0%9F%92%95" target="_blank">Consultar via WhatsApp</a>
+      </div>
+    </article>
+    <article class="marca">
+      <div class="marca-arte"><svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="lipU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4467f"/><stop offset="1" stop-color="#b5185a"/></linearGradient><linearGradient id="lipL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7fae"/><stop offset="1" stop-color="#d42a6a"/></linearGradient></defs><path d="M12 62C28 68 44 70 60 68C76 70 92 68 108 62C100 84 82 98 60 98C38 98 20 84 12 62Z" fill="url(#lipL)"/><path d="M12 62C24 50 38 40 50 44C55 45.5 58 48 60 50C62 48 65 45.5 70 44C82 40 96 50 108 62C92 68 76 70 60 68C44 70 28 68 12 62Z" fill="url(#lipU)"/><path d="M12 62C28 68 44 70 60 68C76 70 92 68 108 62" stroke="#7a0b3f" stroke-width="2"/><path d="M36 82Q60 92 84 82" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><path d="M34 54Q42 49 50 51" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/><path d="M96 12q2 8 10 10q-8 2-10 10q-2-8-10-10q8-2 10-10Z" fill="#e8cf8f" stroke="#c9a24b" stroke-width="1"/><path d="M20 20q1.5 5 6.5 6.5q-5 1.5-6.5 6.5q-1.5-5-6.5-6.5q5-1.5 6.5-6.5Z" fill="#e8cf8f" stroke="#c9a24b" stroke-width="1"/><circle cx="106" cy="102" r="2" fill="#f472a0"/></svg></div>
+      <div class="marca-info">
+      <h3>Boca Rosa</h3>
+      <p>Consulte os produtos disponíveis</p>
+      <a href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Quero%20saber%20quais%20produtos%20Boca%20Rosa%20voc%C3%AAs%20t%C3%AAm%20dispon%C3%ADveis%20%F0%9F%92%95" target="_blank">Consultar via WhatsApp</a>
+      </div>
+    </article>
+  </div>
+</section>
 
 <!-- ════ CAROUSEL ════ -->
 <div class="carousel-section" id="carousel">
@@ -891,6 +1099,19 @@ color:#fff;
   <div class="res-count" id="res-count">43 produtos</div>
 </div>
 
+<!-- VITRINE ACESSÓRIOS -->
+<div class="vitrine-topo">
+  <h3 class="vitrine-h">A coleção</h3>
+  <p>Escolha suas peças favoritas e toque em "Tenho interesse" para falar direto no WhatsApp e saber os valores.</p>
+  <div class="vitrine-tipos">
+    <button class="tipo active" data-tipo="">Todas</button>
+    <button class="tipo" data-tipo="conjunto|colar">Colares e conjuntos</button>
+    <button class="tipo" data-tipo="bracelete">Braceletes</button>
+    <button class="tipo" data-tipo="brinco|argola">Brincos</button>
+    <button class="tipo" data-tipo="^anel|anéis">Anéis</button>
+  </div>
+</div>
+
 <!-- PRODUCTS -->
 <div class="prod-section" id="produtos">
   <div class="prod-grid" id="product-grid">
@@ -907,53 +1128,44 @@ color:#fff;
     <h2 class="sec-title">🎁 Cestas Presenteáveis</h2>
     <span class="sec-sub">Consulte via WhatsApp</span>
   </div>
-  <div class="prod-grid">
-<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Make%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
-  <span class="badge">Cesta</span>
-  <div class="card-img-wrap"><img src="cesta-make.jpg" alt="Cesta de Make" loading="lazy"></div>
-  <div class="card-body">
-    <h3>Cesta de Make</h3>
-    <p class="card-desc">Cesta com maquiagens, balão de coração e laço</p>
-    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
-  </div>
-</a>
-<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Cosm%C3%A9ticos%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
-  <span class="badge">Cesta</span>
-  <div class="card-img-wrap"><img src="cesta-cosmeticos.jpg" alt="Cesta de Cosméticos" loading="lazy"></div>
-  <div class="card-body">
-    <h3>Cesta de Cosméticos</h3>
-    <p class="card-desc">Cosméticos e perfumaria com urso de pelúcia</p>
-    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
-  </div>
-</a>
-<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Sacola%20de%20Make%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
-  <span class="badge">Cesta</span>
-  <div class="card-img-wrap"><img src="sacola-make.jpg" alt="Sacola de Make" loading="lazy"></div>
-  <div class="card-body">
-    <h3>Sacola de Make</h3>
-    <p class="card-desc">Sacola com janela cheia de make</p>
-    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
-  </div>
-</a>
-<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Make%20e%20Perfumaria%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
-  <span class="badge">Cesta</span>
-  <div class="card-img-wrap"><img src="cesta-make-perfumaria.jpg" alt="Cesta de Make e Perfumaria" loading="lazy"></div>
-  <div class="card-body">
-    <h3>Cesta de Make e Perfumaria</h3>
-    <p class="card-desc">Make e perfumaria em embalagem especial</p>
-    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
-  </div>
-</a>
-<a class="card cesta-card" href="https://wa.me/558496801092?text=Ol%C3%A1%21%20Vi%20a%20Cesta%20de%20Make%20%28modelo%202%29%20no%20site%20e%20quero%20saber%20mais%20%F0%9F%98%8D" target="_blank" rel="noopener">
-  <span class="badge">Cesta</span>
-  <div class="card-img-wrap"><img src="cesta-make-2.jpg" alt="Cesta de Make (modelo 2)" loading="lazy"></div>
-  <div class="card-body">
-    <h3>Cesta de Make (modelo 2)</h3>
-    <p class="card-desc">Outro modelo de cesta de make</p>
-    <span class="btn-add-cart" style="background:#25D366"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Ver opções no WhatsApp</span>
-  </div>
-</a>
+  <div class="basket-grid">
+    <div class="basket-card">
+  <img src="Cesta1.jpg" alt="Cesta de Make" loading="lazy">
+  <div class="basket-label">Cesta de Make</div>
+  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Make%20e%20quero%20saber%20mais%20😍" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Consultar via WhatsApp
+  </a>
+</div><div class="basket-card">
+  <img src="Cesta2.jpg" alt="Cesta de Cosméticos" loading="lazy">
+  <div class="basket-label">Cesta de Cosméticos</div>
+  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Cosméticos%20e%20quero%20saber%20mais%20😍" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Consultar via WhatsApp
+  </a>
+</div><div class="basket-card">
+  <img src="Cesta3.jpg" alt="Sacola de Make" loading="lazy">
+  <div class="basket-label">Sacola de Make</div>
+  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Sacola%20de%20Make%20e%20quero%20saber%20mais%20😍" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Consultar via WhatsApp
+  </a>
+</div><div class="basket-card">
+  <img src="Cesta4.jpg" alt="Cesta de Make e Perfumaria" loading="lazy">
+  <div class="basket-label">Cesta de Make e Perfumaria</div>
+  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Make%20e%20Perfumaria%20e%20quero%20saber%20mais%20😍" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Consultar via WhatsApp
+  </a>
+</div><div class="basket-card">
+  <img src="Cesta5.jpg" alt="Cesta de Make" loading="lazy">
+  <div class="basket-label">Cesta de Make</div>
+  <a class="btn-whatsapp basket-wa" href="https://wa.me/558496801092?text=Olá!%20Vi%20a%20Cesta%20de%20Make%20e%20quero%20saber%20mais%20😍" target="_blank">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Consultar via WhatsApp
+  </a>
 </div>
+  </div>
 </div>
 
 <!-- FOOTER -->
@@ -968,6 +1180,7 @@ color:#fff;
       <a href="#carousel">Destaques</a>
       <a href="#produtos">Produtos</a>
       <a href="#cestas">Cestas</a>
+      <a href="#acessorios">Acessórios</a>
     </div>
     <div class="footer-col">
       <h5>Contato</h5>
@@ -1046,31 +1259,20 @@ const CAT_MAP = {
 };
 let cart = [];
 
-/* ── CARREGAR PRODUTOS (primeiro tenta o que foi salvo no Painel Admin, senão busca produtos.json) ── */
-const ADMIN_STORAGE_KEY = 'beleza699_produtos_admin';
+/* ── CARREGAR PRODUTOS (sempre busca a versão publicada mais recente) ── */
 
 async function loadProducts() {
   const grid = document.getElementById('product-grid');
   try {
-    let produtos;
-    try {
-      // Sempre busca a versão publicada primeiro — é a fonte única de verdade,
-      // igual para qualquer pessoa em qualquer dispositivo.
-      const res = await fetch('produtos.json?t=' + Date.now());
-      if (!res.ok) throw new Error('Falha ao carregar produtos.json');
-      produtos = await res.json();
-      localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(produtos)); // guarda como reserva offline
-    } catch (fetchErr) {
-      // Só usa o que estiver salvo neste navegador se não der pra buscar a versão publicada (ex: sem internet)
-      const local = localStorage.getItem(ADMIN_STORAGE_KEY);
-      if (!local) throw fetchErr;
-      produtos = JSON.parse(local);
-    }
+    const res = await fetch('produtos.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('Falha ao carregar produtos.json');
+    const produtos = await res.json();
 
     grid.innerHTML = '';
     produtos.forEach(p => {
       const card = document.createElement('div');
       card.className = 'card';
+      card.dataset.cat = p.categoria || 'cosmeticos';
       card.dataset.name = p.name;
       card.dataset.price = p.price;
       card.innerHTML =
@@ -1079,11 +1281,17 @@ async function loadProducts() {
           '<h3>' + p.name + '</h3>' +
           (p.description ? '<p class="card-desc">' + p.description + '</p>' : '') +
           '<span class="price">' + p.price + '</span>' +
-          '<button class="btn-add-cart" onclick="addToCartFromCard(this)">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>' +
-            'Adicionar à Cesta' +
-          '</button>' +
+          (p.categoria === 'acessorios'
+            ? '<a class="btn-add-cart btn-acc-wa" target="_blank" rel="noopener" href="https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent('Olá! Tenho interesse em: ' + p.name + ' ✦') + '">✦ Tenho interesse</a>'
+            : '<button class="btn-add-cart" onclick="addToCartFromCard(this)">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>' +
+              'Adicionar à Cesta</button>') +
         '</div>';
+      if (card.dataset.cat === 'acessorios' && !/\d/.test(p.price)) card.classList.add('sem-preco');
+      if (card.dataset.cat === 'acessorios') {
+        window.__accN = (window.__accN || 0) + 1;
+        if (window.__accN <= 3) card.querySelector('.card-img-wrap').insertAdjacentHTML('beforeend', '<span class="selo">Novidade</span>');
+      }
       grid.appendChild(card);
     });
 
@@ -1093,7 +1301,7 @@ async function loadProducts() {
     noResults.style.display = 'none';
     grid.parentElement.appendChild(noResults);
 
-    document.getElementById('res-count').textContent = produtos.length + ' produto' + (produtos.length !== 1 ? 's' : '');
+    applyFilters();
   } catch (err) {
     grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0;">Não foi possível carregar os produtos agora. Tente recarregar a página. 🌸</p>';
     console.error(err);
@@ -1186,17 +1394,18 @@ window.addToCartFromCard = function(btn) {
   const price = card.dataset.price;
   const img   = card.querySelector('img').src;
   addToCart(name, price, img);
+  const original = btn.innerHTML;
   btn.innerHTML = '✅ Adicionado!';
   btn.classList.add('added');
   setTimeout(() => {
-    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Adicionar à Cesta';
+    btn.innerHTML = original;
     btn.classList.remove('added');
   }, 1400);
 };
 
 /* ── CORE ADD ── */
 function addToCart(name, price, img) {
-  const priceNum = parseFloat(price.replace('R$','').replace(',','.'));
+  const priceNum = parseFloat(price.replace('R$','').replace(',','.')) || 0; // 0 = preço a consultar
   const ex = cart.find(i => i.name === name);
   if (ex) ex.qty++;
   else cart.push({ name, price, priceNum, img, qty: 1 });
@@ -1211,7 +1420,7 @@ function renderCart() {
   document.getElementById('hdr-badge').textContent      = count;
   document.getElementById('fab-badge').textContent      = count;
   document.getElementById('cart-count-label').textContent = count + (count===1?' item':' itens');
-  document.getElementById('cart-total').textContent     = 'R$'+total.toFixed(2).replace('.',',');
+  document.getElementById('cart-total').textContent     = 'R$'+total.toFixed(2).replace('.',',') + (cart.some(i => !i.priceNum) ? ' + a consultar' : '');
 
   const body    = document.getElementById('cart-body');
   const emptyEl = document.getElementById('cart-empty');
@@ -1274,11 +1483,11 @@ function sendCart() {
   cart.forEach((item,i) => {
     const sub = (item.priceNum*item.qty).toFixed(2).replace('.',',');
     msg += (i+1)+'. *'+item.name+'*\n';
-    msg += '   '+item.qty+'x '+item.price+' = R$'+sub+'\n';
+    msg += item.priceNum ? '   '+item.qty+'x '+item.price+' = R$'+sub+'\n' : '   '+item.qty+'x (preço a consultar)\n';
   });
   msg += '\n━━━━━━━━━━━━━━━━━━━━━━\n';
   msg += '🛒 *'+totalItems+' '+(totalItems===1?'item':'itens')+' selecionado'+(totalItems===1?'':'s')+'*\n';
-  msg += '💰 *Total estimado: R$'+total.toFixed(2).replace('.',',')+'*\n';
+  msg += '💰 *Total estimado: R$'+total.toFixed(2).replace('.',',')+(cart.some(i => !i.priceNum) ? ' + itens a consultar' : '')+'*\n';
   msg += '━━━━━━━━━━━━━━━━━━━━━━\n\n';
   if (obs) msg += '📝 *Observação:* '+obs+'\n\n';
   msg += 'Olá! Acabei de montar minha cestinha no site e gostaria de confirmar meu pedido. 🌸\n';
@@ -1297,6 +1506,12 @@ function sendCart() {
 
 /* ── FILTERS ── */
 let activeCat = '';
+let tipoAtivo = '';
+document.querySelectorAll('.tipo').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tipo').forEach(x => x.classList.toggle('active', x === b));
+  tipoAtivo = b.dataset.tipo;
+  applyFilters();
+}));
 function filterCat(btn, cat) {
   document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -1310,7 +1525,11 @@ function applyFilters() {
   cards.forEach(card => {
     const name = (card.dataset.name||'').toLowerCase();
     const matchQ = !q || name.includes(q);
-    const matchC = !activeCat || (CAT_MAP[activeCat]||[]).some(k => name.includes(k));
+    const acc = document.body.classList.contains('tab-acessorios');
+    const tipo = tipoAtivo && name.startsWith('conjunto') ? /conjunto|colar/ : null;
+    const matchT = !tipoAtivo || (tipo ? tipo.test(tipoAtivo) : new RegExp(tipoAtivo).test(name));
+    const matchC = (card.dataset.cat === 'acessorios') === acc &&
+      (acc ? matchT : !activeCat || (CAT_MAP[activeCat]||[]).some(k => name.includes(k)));
     const show = matchQ && matchC;
     card.style.display = show ? '' : 'none';
     if (show) vis++;
@@ -1328,13 +1547,21 @@ function showToast(msg) {
   t._to = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-renderCart();
-loadProducts();
+/* ── ABAS ── */
+function showTab() {
+  const id = location.hash.slice(1);
+  document.body.classList.toggle('tab-acessorios', id === 'acessorios');
+  document.querySelectorAll('.nav-desktop a').forEach(a =>
+    a.classList.toggle('active', a.getAttribute('href') === (id === 'acessorios' ? '#acessorios' : '#' + (id || 'carousel'))));
+  applyFilters();
+  if (id === 'acessorios') window.scrollTo(0, 0);
+  else if (id && document.getElementById(id)) document.getElementById(id).scrollIntoView();
+  window.dispatchEvent(new Event('resize')); // recalcula o carrossel
+}
+window.addEventListener('hashchange', showTab);
 
-/* ── ATUALIZA A VITRINE SE O ADMIN EDITAR O CATÁLOGO EM OUTRA ABA ── */
-window.addEventListener('storage', e => {
-  if (e.key === ADMIN_STORAGE_KEY) loadProducts();
-});
+renderCart();
+loadProducts().then(() => { if (location.hash) showTab(); });
 </script>
 </body>
 </html>
