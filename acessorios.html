@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acessórios — Beleza 6,99</title>
+<meta http-equiv="refresh" content="3;url=https://wa.me/558496801092?text=Ol%C3%A1!%20Quero%20ver%20as%20op%C3%A7%C3%B5es%20de%20acess%C3%B3rios%20%F0%9F%92%8D">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:radial-gradient(circle at top,#ffe0ec,#fff0f4);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;color:#2d1a27;text-align:center}
+.box{background:#fff;border:2px solid #ffd6e2;border-radius:28px;padding:40px 28px;max-width:420px;box-shadow:0 14px 40px rgba(212,58,119,.15)}
+.emoji{font-size:3rem;margin-bottom:10px}
+h1{color:#ff5276;font-size:1.6rem;font-weight:900;margin-bottom:10px}
+p{color:#9a7080;line-height:1.6;margin-bottom:22px}
+.spin{width:36px;height:36px;border:4px solid #ffd6e2;border-top-color:#ff5276;border-radius:50%;margin:0 auto 20px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+a.wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;padding:14px 28px;border-radius:99px;box-shadow:0 6px 20px rgba(37,211,102,.35)}
+a.back{display:block;margin-top:18px;color:#9a7080;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="emoji">💍</div>
+  <h1>Acessórios</h1>
+  <div class="spin"></div>
+  <p>Estamos abrindo o WhatsApp para você ver todas as opções de acessórios… 💕</p>
+  <a class="wa" id="wa" href="https://wa.me/558496801092?text=Ol%C3%A1!%20Quero%20ver%20as%20op%C3%A7%C3%B5es%20de%20acess%C3%B3rios%20%F0%9F%92%8D">Abrir WhatsApp agora</a>
+  <a class="back" href="index.html">← Voltar para a loja</a>
+</div>
+<script>
+// Redireciona automaticamente (replace evita o "voltar" cair de novo aqui)
+setTimeout(function(){ location.replace(document.getElementById('wa').href); }, 1200);
+</script>
+</body>
+</html>
