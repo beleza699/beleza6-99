@@ -438,5 +438,13 @@
     "image": "acessorio-13.jpg",
     "description": "",
     "categoria": "acessorios"
+  },
+  {
+    "id": 64,
+    "name": "Batom",
+    "price": "R$12,00",
+    "image": "imagens/produto-64-1797530809058.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
