@@ -328,5 +328,13 @@
     "image": "imagens/produto-65-1797543998156.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 66,
+    "name": "Kit supresa Love Rain",
+    "price": "R$30,00",
+    "image": "imagens/produto-66-1797544071344.jpg",
+    "description": "Contém 2 lápis de boca, 2 batons e 1 gloss cada um saindo por R$6,00",
+    "categoria": ""
   }
 ]
