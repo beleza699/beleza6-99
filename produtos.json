@@ -459,5 +459,13 @@
     "image": "imagens/produto-84-1797545514383.jpg",
     "description": "Conferir tons disponíveis",
     "categoria": ""
+  },
+  {
+    "id": 85,
+    "name": "Gloss Lambranche",
+    "price": "R$7,99",
+    "image": "imagens/produto-85-1797545549496.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
