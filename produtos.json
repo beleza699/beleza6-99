@@ -438,13 +438,5 @@
     "image": "acessorio-13.jpg",
     "description": "",
     "categoria": "acessorios"
-  },
-  {
-    "id": 64,
-    "name": "mac",
-    "price": "R$17,00",
-    "image": "imagens/produto-64-1797529297973.jpg",
-    "description": "",
-    "categoria": ""
   }
 ]
