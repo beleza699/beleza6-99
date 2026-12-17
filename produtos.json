@@ -427,5 +427,13 @@
     "image": "imagens/produto-80-1797545269853.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 81,
+    "name": "Esponjinha mango",
+    "price": "R$6,99",
+    "image": "imagens/produto-81-1797545358892.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
