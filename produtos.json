@@ -395,5 +395,13 @@
     "image": "imagens/produto-76-1797545104422.jpg",
     "description": "Conferir tons disponíveis",
     "categoria": ""
+  },
+  {
+    "id": 77,
+    "name": "Pincel de base",
+    "price": "R$7,99",
+    "image": "imagens/produto-77-1797545145714.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
