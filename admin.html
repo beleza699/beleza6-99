@@ -181,7 +181,7 @@ textarea{resize:vertical;min-height:64px}
       2. Em "Repository access" escolha "Only select repositories" → selecione <strong>beleze699oficial</strong><br>
       3. Em "Permissions" → "Repository permissions" → mude "Contents" para <strong>Read and write</strong><br>
       4. Clique em "Generate token", copie e cole aqui.<br>
-      O token fica guardado só neste navegador/celular — se usar outro aparelho, precisa configurar de novo lá também.
+      Depois de salvar, toque em "copiar link p/ outro aparelho". Quem abrir esse link consegue atualizar o site, em qualquer aparelho.
     </p>
     <div class="form-actions">
       <button type="button" class="btn-ghost" id="btn-gh-test">🔍 testar conexão</button>
@@ -265,14 +265,23 @@ let ghBranch = null; // detectado automaticamente na primeira publicação
 let publishing = false;
 let lastPublishError = '';
 
-// Configuração automática vinda do link "copiar link p/ outro aparelho"
-(function () {
-  const m = location.hash.match(/token=([^&]+)/);
-  if (m) {
-    try { localStorage.setItem(GH_TOKEN_KEY, decodeURIComponent(m[1])); } catch (e) {}
-    history.replaceState(null, '', location.pathname + location.search);
-  }
-})();
+// O link de acesso (#token=...) vale em qualquer aparelho e continua no endereço,
+// para poder ser salvo nos favoritos ou reenviado.
+let linkToken = (location.hash.match(/token=([^&]+)/) || [])[1] || '';
+if (linkToken) {
+  linkToken = decodeURIComponent(linkToken);
+  try { localStorage.setItem(GH_TOKEN_KEY, linkToken); } catch (e) {}
+}
+function getToken() {
+  if (linkToken) return linkToken;
+  try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) { return ''; }
+}
+function setToken(t) {
+  linkToken = t;
+  try { localStorage.setItem(GH_TOKEN_KEY, t); } catch (e) {}
+  history.replaceState(null, '', location.pathname + location.search + (t ? '#token=' + encodeURIComponent(t) : ''));
+}
+window.addEventListener('hashchange', () => location.reload());
 
 let produtos = [];
 let editingId = null;
@@ -297,14 +306,19 @@ function loadProdutos() {
         renderCatalog();
         updateSyncBadge();
       })
-      .catch(() => loadProdutosLocalOuArquivo());
+      .catch(err => {
+        lastPublishError = err.message || String(err);
+        loadProdutosLocalOuArquivo();
+        setTimeout(() => updateSyncBadge('error'), 1500);
+      });
     return;
   }
   loadProdutosLocalOuArquivo();
 }
 
 function loadProdutosLocalOuArquivo() {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  let saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
   if (saved) {
     try {
       const parsed = JSON.parse(saved);
@@ -382,7 +396,7 @@ function aplicarMudancas(base, ops) {
   return lista;
 }
 
-function hasGhToken() { return !!localStorage.getItem(GH_TOKEN_KEY); }
+function hasGhToken() { return !!getToken(); }
 
 function updateSyncBadge(state) {
   const el = document.getElementById('sync-status');
@@ -425,7 +439,7 @@ function utf8ToBase64(str) {
 }
 
 async function ghFetch(url, options = {}) {
-  const token = localStorage.getItem(GH_TOKEN_KEY);
+  const token = getToken();
   return fetch(url, {
     ...options,
     // Sem isso o navegador podia devolver uma resposta guardada em cache,
@@ -660,7 +674,7 @@ document.getElementById('btn-gh-config').addEventListener('click', () => {
   const open = ghConfigBox.style.display !== 'none';
   ghConfigBox.style.display = open ? 'none' : 'block';
   if (!open) {
-    document.getElementById('gh-token').value = localStorage.getItem(GH_TOKEN_KEY) || '';
+    document.getElementById('gh-token').value = getToken() || '';
     ghConfigBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 });
@@ -678,7 +692,7 @@ document.getElementById('btn-gh-save').addEventListener('click', async () => {
     msg.textContent = 'Cole o token antes de salvar.';
     return;
   }
-  localStorage.setItem(GH_TOKEN_KEY, token);
+  setToken(token);
   document.getElementById('gh-token').value = token;
   msg.className = 'msg ok';
   msg.textContent = 'Verificando acesso e permissão de escrita…';
@@ -727,7 +741,7 @@ document.getElementById('btn-publish-now').addEventListener('click', () => {
   if (!hasGhToken()) {
     showToast('Configure a "🔑 Publicação automática" antes de enviar.');
     ghConfigBox.style.display = 'block';
-    document.getElementById('gh-token').value = localStorage.getItem(GH_TOKEN_KEY) || '';
+    document.getElementById('gh-token').value = getToken() || '';
     ghConfigBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
@@ -743,11 +757,11 @@ document.getElementById('btn-gh-test').addEventListener('click', async () => {
   const out = [];
   const show = (ok) => { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.style.whiteSpace = 'pre-line'; msg.textContent = out.join('\n'); };
   const typed = document.getElementById('gh-token').value.trim();
-  if (typed) localStorage.setItem(GH_TOKEN_KEY, typed);
+  if (typed) setToken(typed);
   out.push('Endereço da página: ' + location.protocol + '//' + (location.host || '(arquivo local)'));
   if (location.protocol === 'file:') out.push('⚠️ Página aberta como ARQUIVO do aparelho. Abra pelo link do site.');
   if (!hasGhToken()) { out.push('✗ 1) Token: NÃO configurado neste aparelho.'); show(false); return; }
-  out.push('✓ 1) Token: presente (' + localStorage.getItem(GH_TOKEN_KEY).length + ' caracteres)');
+  out.push('✓ 1) Token: presente (' + getToken().length + ' caracteres)');
   try {
     const r = await ghFetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}`);
     out.push((r.ok ? '✓' : '✗') + ' 2) Repositório ' + GH_OWNER + '/' + GH_REPO + ': status ' + r.status);
@@ -764,7 +778,7 @@ document.getElementById('btn-gh-test').addEventListener('click', async () => {
 });
 
 document.getElementById('btn-gh-link').addEventListener('click', async () => {
-  const t = localStorage.getItem(GH_TOKEN_KEY);
+  const t = getToken();
   if (!t) { showToast('Conecte o token primeiro.'); return; }
   const link = location.href.split('#')[0] + '#token=' + encodeURIComponent(t);
   try { await navigator.clipboard.writeText(link); showToast('Link copiado! Abra no outro aparelho. Trate como senha.'); }
@@ -772,7 +786,8 @@ document.getElementById('btn-gh-link').addEventListener('click', async () => {
 });
 
 document.getElementById('btn-gh-remove').addEventListener('click', () => {
-  localStorage.removeItem(GH_TOKEN_KEY);
+  setToken('');
+  try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
   document.getElementById('gh-token').value = '';
   document.getElementById('gh-msg').className = 'msg';
   showToast('Token removido. Publicação automática desligada.');
