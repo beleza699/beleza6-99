@@ -140,20 +140,6 @@
     "description": ""
   },
   {
-    "id": 35,
-    "name": "Corretivo",
-    "price": "R$7,99",
-    "image": "Corretivo.jpg",
-    "description": ""
-  },
-  {
-    "id": 36,
-    "name": "Base Adversa",
-    "price": "R$7,99",
-    "image": "Base.jpg",
-    "description": ""
-  },
-  {
     "id": 37,
     "name": "Delineador de Silicone",
     "price": "R$6,99",
