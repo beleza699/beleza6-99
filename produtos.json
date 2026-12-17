@@ -485,5 +485,13 @@
     "image": "imagens/produto-89-1797549312070.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 90,
+    "name": "Rímel 2 em 1",
+    "price": "R$7,99",
+    "image": "imagens/produto-90-1797549414411.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
