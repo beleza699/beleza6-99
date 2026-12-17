@@ -67,11 +67,11 @@ input[type=file]{display:none}
 .box .sub{color:var(--muted);font-size:0.8rem;margin-bottom:18px}
 label{display:block;font-weight:800;font-size:0.78rem;color:var(--text);margin-bottom:6px;margin-top:14px}
 label:first-of-type{margin-top:0}
-input[type=text],textarea{
+input[type=text],input[type=password],textarea{
   width:100%;border:1.5px solid var(--border);border-radius:12px;
   padding:10px 12px;font-family:inherit;font-size:0.9rem;color:var(--text);background:var(--pk1);
 }
-input[type=text]:focus,textarea:focus{outline:2px solid var(--pk3);outline-offset:1px}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{outline:2px solid var(--pk3);outline-offset:1px}
 textarea{resize:vertical;min-height:64px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .price-wrap{position:relative}
@@ -169,6 +169,15 @@ textarea{resize:vertical;min-height:64px}
     </div>
   </div>
 
+  <form class="box" id="login-box" style="display:none">
+    <h2>🔓 Entrar neste aparelho</h2>
+    <div class="sub">Digite a senha do painel para poder alterar o site por aqui.</div>
+    <label for="login-pass" style="margin-top:0">Senha do painel</label>
+    <input type="password" id="login-pass" autocomplete="current-password">
+    <div class="form-actions"><button type="submit" class="btn-primary" id="btn-login">Entrar</button></div>
+    <div class="msg" id="login-msg"></div>
+  </form>
+
   <div class="box" id="gh-config-box" style="display:none">
     <h2>🔑 Publicação automática no site</h2>
     <div class="sub">Conecte uma vez só. Depois disso, todo produto que você adicionar, editar ou remover aqui é publicado direto no site — sem precisar baixar nem subir arquivo.</div>
@@ -190,6 +199,14 @@ textarea{resize:vertical;min-height:64px}
       <button type="button" class="btn-primary" id="btn-gh-save">✓ salvar e conectar</button>
     </div>
     <div class="msg" id="gh-msg"></div>
+
+    <label for="new-pass">Senha para entrar em outros aparelhos</label>
+    <input type="password" id="new-pass" autocomplete="new-password" placeholder="mínimo 12 caracteres">
+    <label for="new-pass2">Repita a senha</label>
+    <input type="password" id="new-pass2" autocomplete="new-password">
+    <p class="hint">Faça isso uma vez, no aparelho que já está conectado. Use uma frase longa que só a equipe saiba, por exemplo 4 ou 5 palavras. Quem tiver a senha consegue alterar o site.</p>
+    <div class="form-actions"><button type="button" class="btn-primary" id="btn-pass-save">🔐 salvar senha</button></div>
+    <div class="msg" id="pass-msg"></div>
   </div>
 
   <div class="box">
@@ -732,8 +749,8 @@ document.getElementById('btn-publish-now').addEventListener('click', () => {
     return;
   }
   if (!pendentes.length) {
-    if (!confirm('Isso troca TODO o catálogo do site pela lista deste aparelho. Continuar?')) return;
-    pendentes.push({ tipo: 'substituir', lista: produtos });
+    showToast('Nada pendente: tudo deste aparelho já foi enviado.');
+    return;
   }
   publishToGitHub();
 });
@@ -777,7 +794,114 @@ document.getElementById('btn-gh-remove').addEventListener('click', () => {
   document.getElementById('gh-msg').className = 'msg';
   showToast('Token removido. Publicação automática desligada.');
   updateSyncBadge();
+  mostrarLoginSePreciso();
 });
+
+/* ---------- ACESSO POR SENHA (qualquer aparelho) ----------
+   O token vai para o arquivo acesso.json CRIPTOGRAFADO com a senha do painel.
+   Sem a senha, o arquivo não serve para nada. */
+const ACESSO_FILE = 'acesso.json';
+const ACESSO_ITER = 600000;
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = txt => Uint8Array.from(atob(txt), c => c.charCodeAt(0));
+
+async function chaveDaSenha(senha, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(senha), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+async function lerAcesso() {
+  // Primeiro direto do GitHub (sempre atualizado); se não der, o arquivo do próprio site.
+  try {
+    const r = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${ACESSO_FILE}`,
+      { cache: 'no-store', headers: { 'Accept': 'application/vnd.github.raw+json' } });
+    if (r.ok) return await r.json();
+  } catch (e) {}
+  try {
+    const r = await fetch(ACESSO_FILE + '?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) return await r.json();
+  } catch (e) {}
+  return null;
+}
+
+function mostrarMsg(id, ok, texto) {
+  const el = document.getElementById(id);
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+  el.textContent = texto;
+}
+
+document.getElementById('btn-pass-save').addEventListener('click', async () => {
+  const s1 = document.getElementById('new-pass').value;
+  const s2 = document.getElementById('new-pass2').value;
+  if (!hasGhToken()) return mostrarMsg('pass-msg', false, 'Primeiro conecte o token aqui em cima.');
+  if (s1.length < 12) return mostrarMsg('pass-msg', false, 'A senha precisa ter pelo menos 12 caracteres.');
+  if (s1 !== s2) return mostrarMsg('pass-msg', false, 'As duas senhas não são iguais.');
+  const btn = document.getElementById('btn-pass-save');
+  btn.disabled = true;
+  mostrarMsg('pass-msg', true, 'Salvando…');
+  try {
+    const branch = await detectBranch();
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const chave = await chaveDaSenha(s1, salt, ACESSO_ITER);
+    const dados = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, chave,
+      new TextEncoder().encode(localStorage.getItem(GH_TOKEN_KEY)));
+    const url = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${ACESSO_FILE}`;
+    const cur = await ghFetch(`${url}?ref=${branch}`);
+    if (!cur.ok && cur.status !== 404) throw new Error('status ' + cur.status);
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const put = await ghFetch(url, {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Atualiza senha do Painel Admin', branch, sha,
+        content: btoa(JSON.stringify({ iter: ACESSO_ITER, salt: b64(salt), iv: b64(iv), dados: b64(dados) })) })
+    });
+    if (!put.ok) throw new Error('status ' + put.status);
+    document.getElementById('new-pass').value = '';
+    document.getElementById('new-pass2').value = '';
+    mostrarMsg('pass-msg', true, '✓ Senha salva! Agora abra o admin em outro aparelho e digite a senha.');
+  } catch (err) {
+    mostrarMsg('pass-msg', false, '✗ Não consegui salvar a senha: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('login-box').addEventListener('submit', async e => {
+  e.preventDefault();
+  const senha = document.getElementById('login-pass').value;
+  const btn = document.getElementById('btn-login');
+  btn.disabled = true;
+  mostrarMsg('login-msg', true, 'Verificando…');
+  try {
+    const a = await lerAcesso();
+    if (!a) throw new Error('Não consegui carregar o acesso. Confira a internet.');
+    let token;
+    try {
+      const chave = await chaveDaSenha(senha, unb64(a.salt), a.iter);
+      token = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(a.iv) }, chave, unb64(a.dados)));
+    } catch (err) { throw new Error('Senha incorreta.'); }
+    localStorage.setItem(GH_TOKEN_KEY, token);
+    ghBranch = null;
+    try { await detectBranch(); }
+    catch (err) { localStorage.removeItem(GH_TOKEN_KEY); throw err; }
+    document.getElementById('login-pass').value = '';
+    document.getElementById('login-box').style.display = 'none';
+    document.getElementById('login-msg').className = 'msg';
+    loadProdutos();
+    updateSyncBadge();
+    showToast('✅ Aparelho conectado!');
+  } catch (err) {
+    mostrarMsg('login-msg', false, err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+async function mostrarLoginSePreciso() {
+  if (hasGhToken()) return;
+  if (await lerAcesso()) document.getElementById('login-box').style.display = 'block';
+}
 
 /* ---------- FORM: ADICIONAR / SALVAR EDIÇÃO ---------- */
 document.getElementById('product-form').addEventListener('submit', e => {
@@ -930,6 +1054,7 @@ document.getElementById('import-file').addEventListener('change', e => {
 });
 
 loadProdutos();
+mostrarLoginSePreciso();
 </script>
 </body>
 </html>
