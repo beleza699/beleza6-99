@@ -541,5 +541,13 @@
     "image": "imagens/produto-96-1797550968250.jpg",
     "description": "Disponível em outros modelos",
     "categoria": ""
+  },
+  {
+    "id": 97,
+    "name": "Pó Compacto Boca Rosa",
+    "price": "R$38,00",
+    "image": "imagens/produto-97-1797551152834.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
