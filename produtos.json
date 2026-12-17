@@ -98,6 +98,13 @@
     "description": ""
   },
   {
+    "id": 28,
+    "name": "Xuxinha Metalizada",
+    "price": "R$6,99",
+    "image": "XuxaMetal.png",
+    "description": ""
+  },
+  {
     "id": 29,
     "name": "Kit Liguinha",
     "price": "R$7,99",
@@ -109,13 +116,6 @@
     "name": "Kit Pincel",
     "price": "R$25,00",
     "image": "pincel.jpg",
-    "description": ""
-  },
-  {
-    "id": 33,
-    "name": "Pó Compacto Ruby Rose",
-    "price": "R$7,99",
-    "image": "PoRuby.png",
     "description": ""
   },
   {
