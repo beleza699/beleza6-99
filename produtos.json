@@ -312,5 +312,13 @@
     "image": "acessorio-13.jpg",
     "description": "",
     "categoria": "acessorios"
+  },
+  {
+    "id": 64,
+    "name": "Contorno e Corretivo",
+    "price": "R$7,99",
+    "image": "imagens/produto-64-1797543927342.jpg",
+    "description": "2 em 1",
+    "categoria": ""
   }
 ]
