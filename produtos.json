@@ -517,5 +517,13 @@
     "image": "imagens/produto-93-1797550187600.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 94,
+    "name": "Gloss Huda Beauty",
+    "price": "R$7,99",
+    "image": "imagens/produto-94-1797550305273.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
