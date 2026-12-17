@@ -368,5 +368,13 @@
     "image": "imagens/produto-70-1797544270420.jpg",
     "description": "Contém 10 pincéis",
     "categoria": ""
+  },
+  {
+    "id": 71,
+    "name": "Blush cremoso",
+    "price": "R$7,99",
+    "image": "imagens/produto-71-1797544341344.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
