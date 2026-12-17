@@ -525,5 +525,13 @@
     "image": "imagens/produto-94-1797550305273.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 95,
+    "name": "Xuxa de coque",
+    "price": "R$6,99",
+    "image": "imagens/produto-95-1797550809219.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
