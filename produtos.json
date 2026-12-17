@@ -336,5 +336,13 @@
     "image": "imagens/produto-66-1797544071344.jpg",
     "description": "Contém 2 lápis de boca, 2 batons e 1 gloss cada um saindo por R$6,00",
     "categoria": ""
+  },
+  {
+    "id": 67,
+    "name": "Batom mate",
+    "price": "R$7,99",
+    "image": "imagens/produto-67-1797544127269.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
