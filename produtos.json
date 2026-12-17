@@ -477,5 +477,13 @@
     "image": "imagens/produto-88-1797549139427.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 89,
+    "name": "Porta perfume",
+    "price": "R$6,99",
+    "image": "imagens/produto-89-1797549312070.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
