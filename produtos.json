@@ -443,5 +443,13 @@
     "image": "imagens/produto-82-1797545402560.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 83,
+    "name": "Sabonete líquido facial",
+    "price": "R$7,99",
+    "image": "imagens/produto-83-1797545462260.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
