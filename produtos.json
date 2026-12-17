@@ -352,5 +352,13 @@
     "image": "imagens/produto-68-1797544172693.jpg",
     "description": "Conferir cores disponíveis",
     "categoria": ""
+  },
+  {
+    "id": 69,
+    "name": "Kit 2 Bobs de cabelo",
+    "price": "R$7,99",
+    "image": "imagens/produto-69-1797544206327.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
