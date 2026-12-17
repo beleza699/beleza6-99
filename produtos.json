@@ -549,5 +549,13 @@
     "image": "imagens/produto-97-1797551152834.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 98,
+    "name": "Corretivo Bruna Tavares",
+    "price": "R$35,00",
+    "image": "imagens/produto-98-1797551215548.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
