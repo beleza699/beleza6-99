@@ -533,5 +533,13 @@
     "image": "imagens/produto-95-1797550809219.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 96,
+    "name": "Presilha de cabelo dourada",
+    "price": "R$7,99",
+    "image": "imagens/produto-96-1797550968250.jpg",
+    "description": "Disponível em outros modelos",
+    "categoria": ""
   }
 ]
