@@ -451,5 +451,13 @@
     "image": "imagens/produto-83-1797545462260.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 84,
+    "name": "Gloss tint Ruby Rose Popstar",
+    "price": "R$7,99",
+    "image": "imagens/produto-84-1797545514383.jpg",
+    "description": "Conferir tons disponíveis",
+    "categoria": ""
   }
 ]
