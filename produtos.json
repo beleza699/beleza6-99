@@ -400,5 +400,13 @@
     "image": "imagens/produto-74-1797544986153.jpg",
     "description": "Vem 10 unidades",
     "categoria": ""
+  },
+  {
+    "id": 75,
+    "name": "Kit navalha",
+    "price": "R$7,99",
+    "image": "imagens/produto-75-1797545014927.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
