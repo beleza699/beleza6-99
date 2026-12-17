@@ -411,5 +411,13 @@
     "image": "imagens/produto-78-1797545193086.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 79,
+    "name": "Touca de cetim com faixa elástica",
+    "price": "R$7,99",
+    "image": "imagens/produto-79-1797545223032.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
