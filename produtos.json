@@ -403,5 +403,13 @@
     "image": "imagens/produto-77-1797545145714.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 78,
+    "name": "Esponjinha gota tradicional",
+    "price": "R$6,99",
+    "image": "imagens/produto-78-1797545193086.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
