@@ -360,5 +360,13 @@
     "image": "imagens/produto-69-1797544206327.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 70,
+    "name": "Kit pincel de bolsa",
+    "price": "R$25,00",
+    "image": "imagens/produto-70-1797544270420.jpg",
+    "description": "Contém 10 pincéis",
+    "categoria": ""
   }
 ]
