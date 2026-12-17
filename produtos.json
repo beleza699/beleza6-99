@@ -509,5 +509,13 @@
     "image": "imagens/produto-92-1797550107825.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 93,
+    "name": "Adesivo seca espinha",
+    "price": "R$7,99",
+    "image": "imagens/produto-93-1797550187600.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
