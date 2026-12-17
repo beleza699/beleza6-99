@@ -419,5 +419,13 @@
     "image": "imagens/produto-79-1797545223032.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 80,
+    "name": "Pó Compacto",
+    "price": "R$7,99",
+    "image": "imagens/produto-80-1797545269853.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
