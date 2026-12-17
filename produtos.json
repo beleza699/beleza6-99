@@ -392,5 +392,13 @@
     "image": "imagens/produto-73-1797544941688.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 74,
+    "name": "Cartela de estrelinha",
+    "price": "R$9,99",
+    "image": "imagens/produto-74-1797544986153.jpg",
+    "description": "Vem 10 unidades",
+    "categoria": ""
   }
 ]
