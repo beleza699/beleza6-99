@@ -469,5 +469,13 @@
     "image": "imagens/produto-87-1797545671819.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 88,
+    "name": "Body Splash",
+    "price": "R$7,99",
+    "image": "imagens/produto-88-1797549139427.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
