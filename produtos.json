@@ -435,5 +435,13 @@
     "image": "imagens/produto-81-1797545358892.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 82,
+    "name": "Pó solto pêssego",
+    "price": "R$7,99",
+    "image": "imagens/produto-82-1797545402560.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
