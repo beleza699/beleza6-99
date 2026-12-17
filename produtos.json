@@ -387,5 +387,13 @@
     "image": "imagens/produto-75-1797545014927.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 76,
+    "name": "Lip Gloss",
+    "price": "R$7,99",
+    "image": "imagens/produto-76-1797545104422.jpg",
+    "description": "Conferir tons disponíveis",
+    "categoria": ""
   }
 ]
