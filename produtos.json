@@ -605,5 +605,13 @@
     "image": "",
     "description": "",
     "categoria": "acessorios"
+  },
+  {
+    "id": 105,
+    "name": "Braceletes orgânico",
+    "price": "Tenho interesse",
+    "image": "imagens/produto-105-1797552761846.jpg",
+    "description": "",
+    "categoria": "acessorios"
   }
 ]
