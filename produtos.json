@@ -581,5 +581,13 @@
     "image": "imagens/produto-101-1797552236837.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 102,
+    "name": "Corretivo Boca Rosa",
+    "price": "R$25,00",
+    "image": "imagens/produto-102-1797552274113.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
