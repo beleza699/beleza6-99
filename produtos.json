@@ -573,5 +573,13 @@
     "image": "imagens/produto-100-1797552201409.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 101,
+    "name": "Base Bruna Tavares",
+    "price": "R$45,00",
+    "image": "imagens/produto-101-1797552236837.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
