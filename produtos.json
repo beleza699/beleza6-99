@@ -557,5 +557,13 @@
     "image": "imagens/produto-98-1797551215548.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 99,
+    "name": "Base Boca Rosa",
+    "price": "R$30,00",
+    "image": "imagens/produto-99-1797552172117.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
