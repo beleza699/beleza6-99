@@ -597,5 +597,13 @@
     "image": "imagens/produto-103-1797552312551.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 104,
+    "name": "Braceletes max",
+    "price": "Tenho interesse",
+    "image": "",
+    "description": "",
+    "categoria": "acessorios"
   }
 ]
