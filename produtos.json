@@ -589,5 +589,13 @@
     "image": "imagens/produto-102-1797552274113.jpg",
     "description": "",
     "categoria": ""
+  },
+  {
+    "id": 103,
+    "name": "Pó Solto Boca Rosa",
+    "price": "R$25,00",
+    "image": "imagens/produto-103-1797552312551.jpg",
+    "description": "",
+    "categoria": ""
   }
 ]
