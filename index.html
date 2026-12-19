@@ -1421,6 +1421,22 @@ async function loadProducts() {
       grid.appendChild(card);
     });
 
+    // Destaques: vêm do painel admin (campo "destaque"). Se nenhum produto
+    // estiver marcado, mantém os destaques fixos que já estão no HTML.
+    const destaques = produtos.filter(p => p.destaque && p.categoria !== 'acessorios');
+    if (destaques.length) {
+      const esc = t => String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      document.getElementById('car-track').innerHTML = destaques.map(p =>
+        '<div class="car-slide">' +
+          '<div class="car-img"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '"></div>' +
+          '<div class="car-info">' +
+            '<p class="car-name">' + esc(p.name) + '</p>' +
+            '<p class="car-price">' + esc(p.price) + '</p>' +
+            '<button class="car-btn" data-name="' + esc(p.name) + '" data-price="' + esc(p.price) + '" onclick="carAddToCart(this)">+ Adicionar à Cesta</button>' +
+          '</div>' +
+        '</div>').join('');
+    }
+
     const noResults = document.createElement('div');
     noResults.id = 'no-results';
     noResults.textContent = 'Nenhum produto encontrado.';
