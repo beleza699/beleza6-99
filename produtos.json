@@ -338,7 +338,8 @@
     "price": "R$25,00",
     "image": "imagens/produto-70-1797544270420.jpg",
     "description": "Contém 10 pincéis",
-    "categoria": ""
+    "categoria": "",
+    "destaque": true
   },
   {
     "id": 71,
