@@ -19,7 +19,7 @@
     "price": "R$7,99",
     "image": "GlossSara.png",
     "description": "",
-    "destaque": true
+    "destaque": false
   },
   {
     "id": 6,
