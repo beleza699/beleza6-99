@@ -289,7 +289,8 @@
     "price": "R$7,99",
     "image": "imagens/produto-64-1797543927342.jpg",
     "description": "2 em 1 vem com pincel",
-    "categoria": ""
+    "categoria": "",
+    "destaque": true
   },
   {
     "id": 65,
