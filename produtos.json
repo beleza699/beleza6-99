@@ -35,7 +35,7 @@
     "price": "R$7,99",
     "image": "Touca.jpg",
     "description": "",
-    "destaque": true
+    "destaque": false
   },
   {
     "id": 10,
