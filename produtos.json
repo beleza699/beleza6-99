@@ -18,28 +18,32 @@
     "name": "Gloss Sarah's Beauty",
     "price": "R$7,99",
     "image": "GlossSara.png",
-    "description": ""
+    "description": "",
+    "destaque": true
   },
   {
     "id": 6,
     "name": "Kit 3 Pentes",
     "price": "R$7,99",
     "image": "KitPente.jpg",
-    "description": ""
+    "description": "",
+    "destaque": true
   },
   {
     "id": 7,
     "name": "Touca de Cetim",
     "price": "R$7,99",
     "image": "Touca.jpg",
-    "description": ""
+    "description": "",
+    "destaque": true
   },
   {
     "id": 10,
     "name": "Pó Compacto",
     "price": "R$7,99",
     "image": "pocompacto.png",
-    "description": ""
+    "description": "",
+    "destaque": true
   },
   {
     "id": 16,
@@ -151,7 +155,8 @@
     "name": "Lápis de Boca",
     "price": "R$6,99",
     "image": "LapisBoca.png",
-    "description": ""
+    "description": "",
+    "destaque": true
   },
   {
     "id": 45,
@@ -316,7 +321,8 @@
     "price": "R$6,99",
     "image": "imagens/produto-68-1797544172693.jpg",
     "description": "Conferir cores disponíveis",
-    "categoria": ""
+    "categoria": "",
+    "destaque": true
   },
   {
     "id": 69,
@@ -412,7 +418,8 @@
     "price": "R$7,99",
     "image": "imagens/produto-80-1797545269853.jpg",
     "description": "",
-    "categoria": ""
+    "categoria": "",
+    "destaque": true
   },
   {
     "id": 81,
