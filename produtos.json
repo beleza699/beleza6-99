@@ -626,14 +626,5 @@
     "image": "imagens/produto-106-1797553018057.jpg",
     "description": "",
     "categoria": "acessorios"
-  },
-  {
-    "id": 107,
-    "name": "Contorno e Corretivo",
-    "price": "R$7,99",
-    "image": "imagens/produto-107-1797645286002.jpg",
-    "description": "",
-    "categoria": "",
-    "destaque": true
   }
 ]
