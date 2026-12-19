@@ -121,6 +121,14 @@ textarea{resize:vertical;min-height:64px}
 .pcard-actions{display:flex;gap:8px;margin-top:auto;padding-top:10px}
 .pcard-actions button{flex:1;font-size:0.7rem;padding:8px 6px;justify-content:center}
 
+.pcard.is-dest{border-color:var(--pk4);box-shadow:0 4px 18px rgba(212,58,119,.22)}
+.dest-badge{position:absolute;top:8px;left:8px;background:linear-gradient(135deg,var(--pk4),var(--pk5));color:#fff;font-size:0.66rem;font-weight:900;padding:4px 9px;border-radius:99px;z-index:1}
+.pcard-actions .btn-star{flex-basis:100%}
+.pcard-actions{flex-wrap:wrap}
+.btn-star.on{background:var(--pk1);color:var(--pk5);border-color:var(--pk4)}
+.check-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;background:var(--pk1);border:1.5px solid var(--border);border-radius:12px;cursor:pointer;font-weight:800;font-size:0.85rem;color:var(--text)}
+.check-row input{width:18px;height:18px;accent-color:var(--pk5);margin:0}
+.check-row small{display:block;font-weight:600;color:var(--muted);font-size:0.72rem;margin-top:2px}
 .empty-state{
   text-align:center;padding:56px 20px;color:var(--muted);font-size:0.88rem;
   border:1.5px dashed var(--border);border-radius:18px;background:var(--white);
@@ -225,6 +233,11 @@ textarea{resize:vertical;min-height:64px}
         <option value="acessorios">Acessórios</option>
       </select>
 
+      <label class="check-row" for="f-dest">
+        <input type="checkbox" id="f-dest">
+        <span>⭐ Mostrar em “Destaques” da página inicial<small>Vale só para a aba Cosméticos.</small></span>
+      </label>
+
       <label for="f-price">Preço</label>
       <div class="price-wrap">
         <input type="text" id="f-price" placeholder="R$7,99" required>
@@ -260,10 +273,12 @@ textarea{resize:vertical;min-height:64px}
     <h2>Catálogo <span id="total-count"></span></h2>
     <select id="cat-filter" style="border:1.5px solid var(--border);border-radius:99px;padding:9px 16px;font-family:inherit;font-size:0.85rem;background:var(--white);color:var(--text)">
       <option value="todos">Todas as abas</option>
+      <option value="destaques">⭐ Só destaques</option>
       <option value="">Cosméticos</option>
       <option value="acessorios">Acessórios</option>
     </select>
     <input type="text" id="search" placeholder="Buscar por nome…">
+    <button type="button" class="btn-ghost" id="btn-dest-import" title="Marca como destaque os 7 produtos que hoje aparecem fixos no site">⭐ Usar destaques atuais do site</button>
   </div>
 
   <div id="catalog"></div>
@@ -600,11 +615,11 @@ function renderCatalog() {
   const search = document.getElementById('search').value.trim().toLowerCase();
 
   const aba = document.getElementById('cat-filter').value;
-  const filtered = produtos.filter(p => (aba === 'todos' || (p.categoria || '') === aba) &&
+  const filtered = produtos.filter(p => (aba === 'todos' || (aba === 'destaques' ? isDestaque(p) : (p.categoria || '') === aba)) &&
     (!search || (p.name || '').toLowerCase().includes(search)));
 
   document.getElementById('total-count').textContent =
-    produtos.length ? `(${filtered.length} de ${produtos.length})` : '';
+    produtos.length ? `(${filtered.length} de ${produtos.length} · ⭐ ${produtos.filter(isDestaque).length} em destaque)` : '';
 
   if (!produtos.length) {
     catalog.innerHTML = '<div class="empty-state">Nenhum produto cadastrado ainda. Use o formulário acima para adicionar o primeiro.</div>';
@@ -618,11 +633,15 @@ function renderCatalog() {
   catalog.innerHTML = `<div class="grid">${filtered.map(productCardHTML).join('')}</div>`;
 }
 
+function isDestaque(p) { return !!p.destaque && p.categoria !== 'acessorios'; }
+
 function productCardHTML(p) {
   const src = imgSrcFor(p);
+  const dest = isDestaque(p);
   return `
-    <div class="pcard">
+    <div class="pcard${dest ? ' is-dest' : ''}">
       <div class="pcard-img" style="${src ? `background-image:url('${escapeHtml(src)}')` : ''}">
+        ${dest ? '<span class="dest-badge">⭐ Destaque</span>' : ''}
         ${src ? '' : '<div class="noimg">sem imagem</div>'}
       </div>
       <div class="pcard-body">
@@ -630,6 +649,7 @@ function productCardHTML(p) {
         <div class="pcard-price">${escapeHtml(p.price || '')}</div>
         ${p.description ? `<div class="pcard-desc">${escapeHtml(p.description)}</div>` : ''}
         <div class="pcard-actions">
+          ${p.categoria === 'acessorios' ? '' : `<button class="btn-ghost btn-star${dest ? ' on' : ''}" onclick="toggleDestaque(${p.id})">${dest ? '★ Tirar dos destaques' : '☆ Pôr em destaque'}</button>`}
           <button class="btn-ghost" onclick="startEdit(${p.id})">✎ editar</button>
           <button class="btn-danger" onclick="deleteProduto(${p.id})">✕ remover</button>
         </div>
@@ -916,6 +936,7 @@ document.getElementById('product-form').addEventListener('submit', e => {
   const image = uploadedImageData || imageField;
   const msg = document.getElementById('form-msg');
   const categoria = document.getElementById('f-cat').value;
+  const destaque = categoria !== 'acessorios' && document.getElementById('f-dest').checked;
 
   msg.className = 'msg';
   msg.textContent = '';
@@ -930,15 +951,18 @@ document.getElementById('product-form').addEventListener('submit', e => {
   if (editingId !== null) {
     const p = produtos.find(p => p.id === editingId);
     if (p) {
-      const novo = { name, price, image, description: desc, categoria };
+      const novo = { name, price, image, description: desc, categoria, destaque };
       const mudou = {};
-      for (const k in novo) if ((p[k] || '') !== novo[k]) mudou[k] = novo[k];
+      for (const k in novo) {
+        const igual = k === 'destaque' ? !!p[k] === novo[k] : (p[k] || '') === novo[k];
+        if (!igual) mudou[k] = novo[k];
+      }
       Object.assign(p, mudou);
       op = { tipo: 'editar', produto: p, mudou };
     }
     showToast('Produto atualizado!');
   } else {
-    const p = { id: nextId(), name, price, image, description: desc, categoria };
+    const p = { id: nextId(), name, price, image, description: desc, categoria, destaque };
     produtos.push(p);
     op = { tipo: 'adicionar', produto: p };
     showToast('Produto adicionado!');
@@ -959,6 +983,7 @@ function startEdit(id) {
   document.getElementById('f-name').value = p.name || '';
   document.getElementById('f-price').value = p.price || '';
   document.getElementById('f-cat').value = p.categoria || '';
+  document.getElementById('f-dest').checked = !!p.destaque;
   document.getElementById('f-desc').value = p.description || '';
 
   if ((p.image || '').startsWith('data:')) {
@@ -995,6 +1020,30 @@ function resetForm() {
   document.getElementById('form-msg').textContent = '';
 }
 document.getElementById('btn-cancel-edit').addEventListener('click', resetForm);
+
+/* ---------- DESTAQUES ---------- */
+function toggleDestaque(id) {
+  const p = produtos.find(x => x.id === id);
+  if (!p) return;
+  p.destaque = !p.destaque;
+  persist({ tipo: 'editar', produto: p, mudou: { destaque: p.destaque } });
+  renderCatalog();
+  showToast(p.destaque ? '⭐ Adicionado aos destaques' : 'Removido dos destaques');
+}
+
+const DESTAQUES_FIXOS_ATUAIS = ['Blush Cremoso','Lápis de Boca','Pó Compacto','Sombra Líquida',"Gloss Sarah's Beauty",'Kit 3 Pentes','Touca de Cetim'];
+document.getElementById('btn-dest-import').addEventListener('click', () => {
+  const alvos = produtos.filter(p => p.categoria !== 'acessorios' && !p.destaque && DESTAQUES_FIXOS_ATUAIS.includes(p.name));
+  if (!alvos.length) { showToast('Esses produtos já estão marcados (ou não foram encontrados).'); return; }
+  if (!confirm('Marcar ' + alvos.length + ' produto(s) como destaque, igual ao que aparece hoje no site?')) return;
+  alvos.forEach((p, i) => {
+    p.destaque = true;
+    const op = { tipo: 'editar', produto: p, mudou: { destaque: true } };
+    if (i < alvos.length - 1) pendentes.push(op); else persist(op);
+  });
+  renderCatalog();
+  showToast('⭐ Destaques atuais marcados!');
+});
 
 /* ---------- REMOVER ---------- */
 function deleteProduto(id) {
