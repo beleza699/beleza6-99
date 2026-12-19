@@ -603,7 +603,8 @@
     "price": "R$25,00",
     "image": "imagens/produto-103-1797552312551.jpg",
     "description": "",
-    "categoria": ""
+    "categoria": "",
+    "destaque": true
   },
   {
     "id": 105,
