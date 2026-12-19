@@ -27,7 +27,7 @@
     "price": "R$7,99",
     "image": "KitPente.jpg",
     "description": "",
-    "destaque": true
+    "destaque": false
   },
   {
     "id": 7,
