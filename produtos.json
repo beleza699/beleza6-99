@@ -614,5 +614,14 @@
     "description": "",
     "categoria": "",
     "destaque": true
+  },
+  {
+    "id": 109,
+    "name": "Lenço umedecido de morango",
+    "price": "R$7,99",
+    "image": "imagens/produto-109-1798080140179.jpg",
+    "description": "",
+    "categoria": "",
+    "destaque": false
   }
 ]
