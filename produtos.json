@@ -14,14 +14,6 @@
     "description": ""
   },
   {
-    "id": 5,
-    "name": "Gloss Sarah's Beauty",
-    "price": "R$7,99",
-    "image": "GlossSara.png",
-    "description": "",
-    "destaque": false
-  },
-  {
     "id": 6,
     "name": "Kit 3 Pentes",
     "price": "R$7,99",
