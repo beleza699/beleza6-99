@@ -605,5 +605,14 @@
     "description": "",
     "categoria": "",
     "destaque": false
+  },
+  {
+    "id": 108,
+    "name": "Blush e batom lambranche",
+    "price": "R$7,99",
+    "image": "imagens/produto-108-1798079854835.jpg",
+    "description": "",
+    "categoria": "",
+    "destaque": false
   }
 ]
